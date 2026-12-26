@@ -1,0 +1,18 @@
+# Files left out of the plugin zip built by the release workflow.
+.git
+.gitignore
+.github
+.distignore
+.phpunit*
+node_modules
+/src
+/tests
+/plan.md
+/composer.json
+/composer.lock
+/package.json
+/pnpm-lock.yaml
+/pnpm-workspace.yaml
+/phpunit.xml.dist
+.DS_Store
+*.log
