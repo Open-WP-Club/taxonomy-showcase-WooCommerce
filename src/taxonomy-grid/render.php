@@ -32,9 +32,9 @@ $exclude_term_ids  = array_map( 'absint', $attributes['excludeTermIds'] ?? [] );
 
 if ( ! taxonomy_exists( $taxonomy ) ) {
 	if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-		return '<!-- WTB_DEBUG: taxonomy_not_found=' . esc_html( $taxonomy ) . ' -->';
+		echo '<!-- WTB_DEBUG: taxonomy_not_found=' . esc_html( $taxonomy ) . ' -->';
 	}
-	return '';
+	return;
 }
 
 $query_args = [
@@ -68,9 +68,9 @@ if ( is_wp_error( $terms ) || empty( $terms ) ) {
 	if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 		$debug_err   = is_wp_error( $terms ) ? $terms->get_error_message() : 'empty';
 		$debug_count = is_array( $terms ) ? count( $terms ) : gettype( $terms );
-		return '<!-- WTB_DEBUG: no_terms taxonomy=' . esc_html( $taxonomy ) . ' hide_empty=' . ( $hide_empty ? '1' : '0' ) . ' count=' . $debug_count . ' err=' . esc_html( $debug_err ) . ' -->';
+		echo '<!-- WTB_DEBUG: no_terms taxonomy=' . esc_html( $taxonomy ) . ' hide_empty=' . ( $hide_empty ? '1' : '0' ) . ' count=' . esc_html( (string) $debug_count ) . ' err=' . esc_html( $debug_err ) . ' -->';
 	}
-	return '';
+	return;
 }
 
 // ── Wrapper attributes ────────────────────────────────────────────────────────
@@ -148,8 +148,10 @@ $render_card = static function ( WP_Term $term, string $term_link, string $image
 
 // ── Render ────────────────────────────────────────────────────────────────────
 
-ob_start();
-echo '<div ' . $wrapper_attrs . '>';
+// WordPress includes this file inside its own output buffer and uses what
+// the file prints: a value returned from here is discarded, which left both
+// blocks empty. So this file prints its markup and returns nothing.
+echo '<div ' . $wrapper_attrs . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes().
 
 if ( $show_search ) {
 	$placeholder = $search_placeholder ?: __( 'Search…', 'woo-taxonomy-blocks' );
@@ -228,7 +230,7 @@ if ( $show_alphabet ) {
 		echo '<div class="wtb-letter-group__grid">';
 
 		foreach ( $items as $item ) {
-			echo $render_card( $item['term'], $item['term_link'], $item['image_url'], $item['srcset'] );
+			echo $render_card( $item['term'], $item['term_link'], $item['image_url'], $item['srcset'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the card escapes every value.
 		}
 
 		echo '</div></div>';
@@ -242,14 +244,14 @@ if ( $show_alphabet ) {
 		$term_link = get_term_link( $term );
 		if ( is_wp_error( $term_link ) ) continue;
 
-		echo $render_card(
+		$card = $render_card(
 			$term,
 			$term_link,
 			WTB_Term_Image::get_url( $term, $image_size, $placeholder_id ),
 			WTB_Term_Image::get_srcset( $term, $image_size, $placeholder_id )
 		);
+		echo $card; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the card escapes every value.
 	}
 }
 
 echo '</div>';
-return ob_get_clean();

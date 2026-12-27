@@ -32,7 +32,7 @@ $placeholder_color = $attributes['placeholderColor'] ?? '#cccccc';
 $exclude_term_ids  = array_map( 'absint', $attributes['excludeTermIds'] ?? [] );
 
 if ( ! taxonomy_exists( $taxonomy ) ) {
-	return '';
+	return;
 }
 
 $query_args = [
@@ -57,7 +57,7 @@ $query_args = apply_filters( 'woo_taxonomy_blocks_showcase_query_args', $query_a
 $terms = get_terms( $query_args );
 
 if ( is_wp_error( $terms ) || empty( $terms ) ) {
-	return '';
+	return;
 }
 
 // Convert overlay opacity (0-100) to CSS decimal (0.0–1.0).
@@ -83,9 +83,11 @@ $wrapper_attrs = get_block_wrapper_attributes( [
 	'style' => $css_vars,
 ] );
 
-ob_start();
+// WordPress includes this file inside its own output buffer and uses what
+// the file prints: a value returned from here is discarded, which left both
+// blocks empty. So this file prints its markup and returns nothing.
 ?>
-<div <?php echo $wrapper_attrs; ?>>
+<div <?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?>>
 	<?php foreach ( $terms as $term ) :
 		/** Filters each term object before rendering. */
 		$term = apply_filters( 'woo_taxonomy_blocks_showcase_term', $term, $attributes );
@@ -179,4 +181,3 @@ ob_start();
 	<?php endforeach; ?>
 </div>
 <?php
-return ob_get_clean();
