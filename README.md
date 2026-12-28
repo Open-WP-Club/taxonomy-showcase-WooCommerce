@@ -12,9 +12,9 @@ Hero-style panels — large featured image with overlay text and a call-to-actio
 
 ## Requirements
 
-- WordPress 6.3+
+- WordPress 6.8+
 - WooCommerce (any recent version)
-- PHP 8.0+
+- PHP 8.2+
 
 ## Installation
 

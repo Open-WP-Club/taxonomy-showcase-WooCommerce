@@ -8,10 +8,12 @@
  * Author:            OpenWpClub
  * Author URI:        https://openwpclub.com
  * License:           GPL-2.0-or-later
- * Requires at least: 6.3
- * Requires PHP:      8.0
+ * Requires at least: 6.8
+ * Requires PHP:      8.2
  * Requires Plugins:  woocommerce
  * Text Domain:       woo-taxonomy-blocks
+ * Plugin URI: https://github.com/Open-WP-Club/taxonomy-showcase-WooCommerce
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 
 defined( 'ABSPATH' ) || exit;
