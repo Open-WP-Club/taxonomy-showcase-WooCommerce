@@ -27,8 +27,13 @@ require_once WTB_PLUGIN_DIR . 'includes/term-image-fields.php';
 require_once WTB_PLUGIN_DIR . 'includes/rest-api.php';
 
 add_action( 'init', function () {
-	register_block_type( WTB_PLUGIN_DIR . 'build/taxonomy-grid' );
-	register_block_type( WTB_PLUGIN_DIR . 'build/taxonomy-showcase' );
+	// build/ is produced by npm run build and ships in the release zip. A copy
+	// of the repository without it would register the path as a block name.
+	foreach ( array( 'taxonomy-grid', 'taxonomy-showcase' ) as $wtb_block ) {
+		if ( file_exists( WTB_PLUGIN_DIR . 'build/' . $wtb_block . '/block.json' ) ) {
+			register_block_type( WTB_PLUGIN_DIR . 'build/' . $wtb_block );
+		}
+	}
 } );
 
 // The plugin never reads or writes orders, so it works with High-Performance Order Storage.
