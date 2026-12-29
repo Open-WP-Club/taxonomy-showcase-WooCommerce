@@ -4,7 +4,7 @@
  * WC tested up to: 11.2.2
  * Tested up to: 7.1.4
  * Description:       Gutenberg blocks for displaying WooCommerce taxonomy terms as Grid and Showcase layouts.
- * Version:           1.2.4
+ * Version:           1.3.0
  * Author:            OpenWpClub
  * Author URI:        https://openwpclub.com
  * License:           GPL-2.0-or-later
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WTB_VERSION', '1.2.4' );
+define( 'WTB_VERSION', '1.3.0' );
 define( 'WTB_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WTB_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
