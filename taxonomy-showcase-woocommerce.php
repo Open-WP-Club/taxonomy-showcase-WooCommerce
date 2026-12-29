@@ -40,3 +40,35 @@ add_action(
 		}
 	}
 );
+
+/**
+ * "Keep data when the plugin is deleted", under WooCommerce > Settings > Products.
+ */
+add_filter(
+	'woocommerce_get_settings_products',
+	static function ( $settings, $section = '' ) {
+		if ( '' !== $section ) {
+			return $settings;
+		}
+		$settings[] = array(
+			'title' => __( 'Taxonomy Showcase', 'woo-taxonomy-blocks' ),
+			'type'  => 'title',
+			'id'    => 'wtb_keep_data_section',
+		);
+		$settings[] = array(
+			'title'    => __( 'Uninstall', 'woo-taxonomy-blocks' ),
+			'desc'     => __( 'Keep data when the plugin is deleted', 'woo-taxonomy-blocks' ),
+			'desc_tip' => __( 'When unticked, deleting the plugin from the Plugins screen also removes its settings and data.', 'woo-taxonomy-blocks' ),
+			'id'       => 'wtb_keep_data',
+			'type'     => 'checkbox',
+			'default'  => 'no',
+		);
+		$settings[] = array(
+			'type' => 'sectionend',
+			'id'   => 'wtb_keep_data_section',
+		);
+		return $settings;
+	},
+	10,
+	2
+);
