@@ -30,3 +30,13 @@ add_action( 'init', function () {
 	register_block_type( WTB_PLUGIN_DIR . 'build/taxonomy-grid' );
 	register_block_type( WTB_PLUGIN_DIR . 'build/taxonomy-showcase' );
 } );
+
+// The plugin never reads or writes orders, so it works with High-Performance Order Storage.
+add_action(
+	'before_woocommerce_init',
+	static function () {
+		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+		}
+	}
+);
