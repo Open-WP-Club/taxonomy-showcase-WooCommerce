@@ -2,15 +2,22 @@
 
 defined( 'ABSPATH' ) || exit;
 
-add_action( 'rest_api_init', function () {
-	register_rest_route( 'woo-taxonomy-blocks/v1', '/taxonomies', [
-		'methods'             => 'GET',
-		'callback'            => 'wtb_rest_get_taxonomies',
-		'permission_callback' => function () {
-			return current_user_can( 'edit_posts' );
-		},
-	] );
-} );
+add_action(
+	'rest_api_init',
+	function () {
+		register_rest_route(
+			'woo-taxonomy-blocks/v1',
+			'/taxonomies',
+			[
+				'methods'             => 'GET',
+				'callback'            => 'wtb_rest_get_taxonomies',
+				'permission_callback' => function () {
+					return current_user_can( 'edit_posts' );
+				},
+			]
+		);
+	}
+);
 
 function wtb_rest_get_taxonomies(): array {
 	$result = [];

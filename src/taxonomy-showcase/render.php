@@ -9,23 +9,23 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$taxonomy          = $attributes['taxonomy']       ?? 'product_cat';
-$term_ids          = $attributes['termIds']        ?? [];
-$limit             = max( 1, (int) ( $attributes['limit']   ?? 3 ) );
-$orderby           = $attributes['orderby']        ?? 'count';
+$taxonomy          = $attributes['taxonomy'] ?? 'product_cat';
+$term_ids          = $attributes['termIds'] ?? [];
+$limit             = max( 1, (int) ( $attributes['limit'] ?? 3 ) );
+$orderby           = $attributes['orderby'] ?? 'count';
 $order             = strtoupper( $attributes['order'] ?? 'DESC' );
-$hide_empty        = (bool) ( $attributes['hideEmpty']        ?? true );
-$image_size        = $attributes['imageSize']      ?? 'large';
-$min_height        = max( 100, (int) ( $attributes['minHeight']   ?? 400 ) );
-$border_radius     = (int) ( $attributes['borderRadius']     ?? 12 );
-$overlay_color     = $attributes['overlayColor']   ?? '#000000';
+$hide_empty        = (bool) ( $attributes['hideEmpty'] ?? true );
+$image_size        = $attributes['imageSize'] ?? 'large';
+$min_height        = max( 100, (int) ( $attributes['minHeight'] ?? 400 ) );
+$border_radius     = (int) ( $attributes['borderRadius'] ?? 12 );
+$overlay_color     = $attributes['overlayColor'] ?? '#000000';
 $overlay_opacity   = max( 0, min( 100, (int) ( $attributes['overlayOpacity'] ?? 40 ) ) );
-$text_color        = $attributes['textColor']      ?? '#ffffff';
-$show_count        = (bool) ( $attributes['showCount']        ?? true );
-$show_description  = (bool) ( $attributes['showDescription']  ?? true );
-$button_text       = $attributes['buttonText']     ?? __( 'Shop Now', 'woo-taxonomy-blocks' );
-$button_style      = $attributes['buttonStyle']    ?? 'outline';
-$show_products     = (bool) ( $attributes['showProducts']     ?? false );
+$text_color        = $attributes['textColor'] ?? '#ffffff';
+$show_count        = (bool) ( $attributes['showCount'] ?? true );
+$show_description  = (bool) ( $attributes['showDescription'] ?? true );
+$button_text       = $attributes['buttonText'] ?? __( 'Shop Now', 'woo-taxonomy-blocks' );
+$button_style      = $attributes['buttonStyle'] ?? 'outline';
+$show_products     = (bool) ( $attributes['showProducts'] ?? false );
 $products_per_term = max( 1, (int) ( $attributes['productsPerTerm'] ?? 4 ) );
 $placeholder_id    = (int) ( $attributes['placeholderImageId'] ?? 0 );
 $placeholder_color = $attributes['placeholderColor'] ?? '#cccccc';
@@ -63,25 +63,35 @@ if ( is_wp_error( $terms ) || empty( $terms ) ) {
 // Convert overlay opacity (0-100) to CSS decimal (0.0–1.0).
 $overlay_opacity_css = round( $overlay_opacity / 100, 2 );
 
-$css_vars = implode( ';', [
-	'--wtb-overlay-color:'   . esc_attr( $overlay_color ),
-	'--wtb-overlay-opacity:' . $overlay_opacity_css,
-	'--wtb-text-color:'      . esc_attr( $text_color ),
-	'--wtb-border-radius:'   . $border_radius . 'px',
-	'--wtb-min-height:'      . $min_height . 'px',
-	'--wtb-placeholder-color:' . esc_attr( $placeholder_color ),
-] );
+$css_vars = implode(
+	';',
+	[
+		'--wtb-overlay-color:' . esc_attr( $overlay_color ),
+		'--wtb-overlay-opacity:' . $overlay_opacity_css,
+		'--wtb-text-color:' . esc_attr( $text_color ),
+		'--wtb-border-radius:' . $border_radius . 'px',
+		'--wtb-min-height:' . $min_height . 'px',
+		'--wtb-placeholder-color:' . esc_attr( $placeholder_color ),
+	]
+);
 
-$classes = implode( ' ', array_filter( [
-	'wtb-taxonomy-showcase',
-	'wtb-btn-' . sanitize_html_class( $button_style ),
-	$show_products ? 'wtb-has-products' : '',
-] ) );
+$classes = implode(
+	' ',
+	array_filter(
+		[
+			'wtb-taxonomy-showcase',
+			'wtb-btn-' . sanitize_html_class( $button_style ),
+			$show_products ? 'wtb-has-products' : '',
+		]
+	)
+);
 
-$wrapper_attrs = get_block_wrapper_attributes( [
-	'class' => $classes,
-	'style' => $css_vars,
-] );
+$wrapper_attrs = get_block_wrapper_attributes(
+	[
+		'class' => $classes,
+		'style' => $css_vars,
+	]
+);
 
 // WordPress includes this file inside its own output buffer and uses what
 // the file prints: a value returned from here is discarded, which left both
@@ -99,7 +109,7 @@ $wrapper_attrs = get_block_wrapper_attributes( [
 		if ( is_wp_error( $term_link ) ) {
 			continue;
 		}
-	?>
+		?>
 		<div class="wtb-showcase-item">
 			<?php if ( $image_url ) : ?>
 				<div class="wtb-showcase-item__image" aria-hidden="true">
@@ -150,24 +160,28 @@ $wrapper_attrs = get_block_wrapper_attributes( [
 			</div>
 
 			<?php if ( $show_products ) :
-				$products = get_posts( [
-					'post_type'      => 'product',
-					'posts_per_page' => $products_per_term,
-					'post_status'    => 'publish',
-					'tax_query'      => [ [
-						'taxonomy' => $term->taxonomy,
-						'terms'    => $term->term_id,
-					] ],
-				] );
+				$products = get_posts(
+					[
+						'post_type'      => 'product',
+						'posts_per_page' => $products_per_term,
+						'post_status'    => 'publish',
+						'tax_query'      => [
+							[
+								'taxonomy' => $term->taxonomy,
+								'terms'    => $term->term_id,
+							],
+						],
+					]
+				);
 
 				if ( $products ) :
-			?>
+					?>
 				<div class="wtb-showcase-products" style="--wtb-product-columns:<?php echo (int) $products_per_term; ?>">
 					<?php foreach ( $products as $product_post ) :
 						$product_link  = get_permalink( $product_post->ID );
 						$product_thumb = get_the_post_thumbnail_url( $product_post->ID, 'woocommerce_thumbnail' );
 						$product_title = get_the_title( $product_post->ID );
-					?>
+						?>
 						<a class="wtb-product-card" href="<?php echo esc_url( $product_link ); ?>">
 							<?php if ( $product_thumb ) : ?>
 								<img src="<?php echo esc_url( $product_thumb ); ?>" alt="<?php echo esc_attr( $product_title ); ?>" loading="lazy" />
@@ -176,7 +190,8 @@ $wrapper_attrs = get_block_wrapper_attributes( [
 						</a>
 					<?php endforeach; ?>
 				</div>
-			<?php endif; endif; ?>
+			<?php endif;
+endif; ?>
 		</div>
 	<?php endforeach; ?>
 </div>

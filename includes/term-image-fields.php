@@ -7,25 +7,32 @@
 
 defined( 'ABSPATH' ) || exit;
 
-add_action( 'admin_enqueue_scripts', function ( string $hook ) {
-	if ( ! in_array( $hook, [ 'edit-tags.php', 'term.php' ], true ) ) return;
-	$screen = get_current_screen();
-	if ( ! $screen || ! in_array( $screen->taxonomy, wtb_get_image_field_taxonomies(), true ) ) return;
-	wp_enqueue_media();
-	wp_enqueue_script(
-		'wtb-term-image-admin',
-		WTB_PLUGIN_URL . 'assets/js/term-image-admin.js',
-		[ 'jquery' ],
-		WTB_VERSION,
-		true
-	);
-	wp_enqueue_style(
-		'wtb-term-image-admin',
-		WTB_PLUGIN_URL . 'assets/css/term-image-admin.css',
-		[],
-		WTB_VERSION
-	);
-} );
+add_action(
+	'admin_enqueue_scripts',
+	function ( string $hook ) {
+		if ( ! in_array( $hook, [ 'edit-tags.php', 'term.php' ], true ) ) {
+			return;
+		}
+		$screen = get_current_screen();
+		if ( ! $screen || ! in_array( $screen->taxonomy, wtb_get_image_field_taxonomies(), true ) ) {
+			return;
+		}
+		wp_enqueue_media();
+		wp_enqueue_script(
+			'wtb-term-image-admin',
+			WTB_PLUGIN_URL . 'assets/js/term-image-admin.js',
+			[ 'jquery' ],
+			WTB_VERSION,
+			true
+		);
+		wp_enqueue_style(
+			'wtb-term-image-admin',
+			WTB_PLUGIN_URL . 'assets/css/term-image-admin.css',
+			[],
+			WTB_VERSION
+		);
+	}
+);
 
 function wtb_get_image_field_taxonomies(): array {
 	$all = get_object_taxonomies( 'product', 'names' );
@@ -78,29 +85,43 @@ function wtb_save_image_field( int $term_id ): void {
 }
 
 // Register hooks per taxonomy after WooCommerce has registered its taxonomies (priority 5).
-add_action( 'init', function () {
-	foreach ( wtb_get_image_field_taxonomies() as $taxonomy ) {
-		register_term_meta( $taxonomy, 'wtb_image_id', [
-			'type'              => 'integer',
-			'single'            => true,
-			'sanitize_callback' => 'absint',
-			'show_in_rest'      => true,
-		] );
+add_action(
+	'init',
+	function () {
+		foreach ( wtb_get_image_field_taxonomies() as $taxonomy ) {
+			register_term_meta(
+				$taxonomy,
+				'wtb_image_id',
+				[
+					'type'              => 'integer',
+					'single'            => true,
+					'sanitize_callback' => 'absint',
+					'show_in_rest'      => true,
+				]
+			);
 
-		add_action( "{$taxonomy}_add_form_fields", function () {
-			echo '<div class="form-field">';
-			echo '<label>' . esc_html__( 'Image', 'woo-taxonomy-blocks' ) . '</label>';
-			wtb_render_image_field( 0 );
-			echo '</div>';
-		} );
+			add_action(
+				"{$taxonomy}_add_form_fields",
+				function () {
+					echo '<div class="form-field">';
+					echo '<label>' . esc_html__( 'Image', 'woo-taxonomy-blocks' ) . '</label>';
+					wtb_render_image_field( 0 );
+					echo '</div>';
+				}
+			);
 
-		add_action( "{$taxonomy}_edit_form_fields", function ( WP_Term $term ) {
-			echo '<tr class="form-field"><th scope="row">' . esc_html__( 'Image', 'woo-taxonomy-blocks' ) . '</th><td>';
-			wtb_render_image_field( $term->term_id );
-			echo '</td></tr>';
-		} );
+			add_action(
+				"{$taxonomy}_edit_form_fields",
+				function ( WP_Term $term ) {
+					echo '<tr class="form-field"><th scope="row">' . esc_html__( 'Image', 'woo-taxonomy-blocks' ) . '</th><td>';
+					wtb_render_image_field( $term->term_id );
+					echo '</td></tr>';
+				}
+			);
 
-		add_action( "created_{$taxonomy}", 'wtb_save_image_field' );
-		add_action( "edited_{$taxonomy}", 'wtb_save_image_field' );
-	}
-}, 20 );
+			add_action( "created_{$taxonomy}", 'wtb_save_image_field' );
+			add_action( "edited_{$taxonomy}", 'wtb_save_image_field' );
+		}
+	},
+	20
+);
