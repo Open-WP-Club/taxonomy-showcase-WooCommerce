@@ -63,7 +63,7 @@ Install from the release ZIP: it contains the built blocks. A copy of the reposi
 
 ## Term images
 
-`product_cat` uses WooCommerce's own thumbnail field. For all other product taxonomies (tags, brands, attributes, custom ones) the plugin adds an **Image** field to the term screens.
+Categories (`product_cat`) and brands (`product_brand`) use WooCommerce's own thumbnail field. For all other product taxonomies (tags, attributes, custom ones) the plugin adds an **Image** field to the term screens and an **Image** column to the term list, under **Products → Tags** for example.
 
 Fallback chain:
 
