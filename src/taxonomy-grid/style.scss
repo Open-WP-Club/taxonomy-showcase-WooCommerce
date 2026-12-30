@@ -170,6 +170,8 @@
 // ── Live search ───────────────────────────────────────────────────────────────
 
 .wtb-search {
+	// A row of its own above the cards, not the first cell of the grid.
+	grid-column: 1 / -1;
 	margin-bottom: 1.25rem;
 
 	&__input {

@@ -178,6 +178,23 @@ class BlocksTest extends TestCase {
 		}
 	}
 
+	public function test_editor_previews_are_not_interactive(): void {
+		// A click on a link in the preview loads that page inside the editor
+		// canvas; when the page may not be framed, the canvas turns
+		// cross-origin and the editor crashes with a SecurityError.
+		foreach ( array( 'taxonomy-grid', 'taxonomy-showcase' ) as $block ) {
+			$source = (string) file_get_contents( TSWC_DIR . 'src/' . $block . '/edit.js' );
+			$this->assertMatchesRegularExpression( '#<Disabled>\s*<ServerSideRender[^>]*?/>\s*</Disabled>#s', $source, $block );
+			$this->assertSame( 1, substr_count( $source, '<ServerSideRender' ), $block );
+		}
+	}
+
+	public function test_search_box_spans_the_whole_grid(): void {
+		// The source, not the build: CI tests a checkout without build/.
+		$scss = (string) file_get_contents( TSWC_DIR . 'src/taxonomy-grid/style.scss' );
+		$this->assertMatchesRegularExpression( '#^\.wtb-search \{[^}]*?grid-column: 1 / -1;#m', $scss );
+	}
+
 	public function test_the_build_is_not_older_than_src(): void {
 		// A build/ left from before a change calls functions that are gone
 		// and breaks both blocks with a fatal error.
