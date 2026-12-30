@@ -17,3 +17,17 @@
 .wtb-term-image-field .button + .button {
 	margin-left: 0;
 }
+
+.column-wtb_image {
+	width: 96px;
+	text-align: center;
+}
+
+.column-wtb_image img {
+	width: 48px;
+	height: 48px;
+	object-fit: cover;
+	border-radius: 4px;
+	display: block;
+	margin: 0 auto;
+}

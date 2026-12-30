@@ -16,7 +16,8 @@ defined( 'ABSPATH' ) || exit;
  */
 function tswc_get_image_field_taxonomies(): array {
 	$all = get_object_taxonomies( 'product', 'names' );
-	return array_values( array_diff( $all, array( 'product_cat' ) ) );
+	// WooCommerce has its own thumbnail field for categories and brands.
+	return array_values( array_diff( $all, array( 'product_cat', 'product_brand' ) ) );
 }
 
 /**
@@ -117,6 +118,43 @@ function tswc_save_image_field( $term_id ): void {
 }
 
 /**
+ * Add an Image column after the checkbox of the term list.
+ *
+ * @param array<string, string> $columns The list columns.
+ * @return array<string, string>
+ */
+function tswc_add_image_column( $columns ): array {
+	$columns = (array) $columns;
+	$out     = array();
+	foreach ( $columns as $key => $label ) {
+		$out[ $key ] = $label;
+		if ( 'cb' === $key ) {
+			$out['wtb_image'] = __( 'Image', 'taxonomy-showcase-woocommerce' );
+		}
+	}
+	if ( ! isset( $out['wtb_image'] ) ) {
+		$out = array( 'wtb_image' => __( 'Image', 'taxonomy-showcase-woocommerce' ) ) + $out;
+	}
+	return $out;
+}
+
+/**
+ * Print the image of a term in the Image column.
+ *
+ * @param string $content Column content so far.
+ * @param string $column  The column.
+ * @param int    $term_id The term.
+ */
+function tswc_render_image_column( $content, $column, $term_id ): string {
+	if ( 'wtb_image' !== $column ) {
+		return (string) $content;
+	}
+	$image_id = (int) get_term_meta( (int) $term_id, 'wtb_image_id', true );
+	$image    = $image_id ? wp_get_attachment_image( $image_id, array( 48, 48 ), false, array( 'class' => 'wtb-term-thumb' ) ) : '';
+	return '' !== $image ? $image : '<span aria-hidden="true">–</span><span class="screen-reader-text">' . esc_html__( 'No image', 'taxonomy-showcase-woocommerce' ) . '</span>';
+}
+
+/**
  * Register the meta and the form hooks for each taxonomy. Runs on init at
  * priority 20, after WooCommerce has registered the attribute taxonomies.
  */
@@ -136,5 +174,7 @@ function tswc_register_term_image_fields(): void {
 		add_action( "{$taxonomy}_edit_form_fields", 'tswc_render_edit_image_field' );
 		add_action( "created_{$taxonomy}", 'tswc_save_image_field' );
 		add_action( "edited_{$taxonomy}", 'tswc_save_image_field' );
+		add_filter( "manage_edit-{$taxonomy}_columns", 'tswc_add_image_column' );
+		add_filter( "manage_{$taxonomy}_custom_column", 'tswc_render_image_column', 10, 3 );
 	}
 }

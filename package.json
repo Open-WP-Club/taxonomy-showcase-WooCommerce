@@ -1,6 +1,6 @@
 {
   "name": "taxonomy-showcase-woocommerce",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "Taxonomy Showcase for WooCommerce: block editor blocks for WooCommerce taxonomies",
   "packageManager": "pnpm@11.5.1",
   "scripts": {

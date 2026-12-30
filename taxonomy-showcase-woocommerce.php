@@ -3,7 +3,7 @@
  * Plugin Name:       Taxonomy Showcase for WooCommerce
  * Plugin URI:        https://github.com/Open-WP-Club/taxonomy-showcase-WooCommerce
  * Description:       Block editor blocks that show WooCommerce categories, tags, brands and attributes as a card grid or as hero-style showcase panels.
- * Version:           1.4.1
+ * Version:           1.4.2
  * Author:            Open WP Club
  * Author URI:        https://openwpclub.com/
  * License:           GPL v2 or later
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TSWC_VERSION', '1.4.1' );
+define( 'TSWC_VERSION', '1.4.2' );
 define( 'TSWC_FILE', __FILE__ );
 define( 'TSWC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TSWC_URL', plugin_dir_url( __FILE__ ) );
