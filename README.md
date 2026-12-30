@@ -36,6 +36,17 @@ Each part of a card or panel has its own toggle:
 
 A card or panel without a visible name keeps the term name as its accessible label.
 
+## Card layout
+
+- **Card style**: *Card* (frame, background, optional shadow) or *Plain* (no frame, shadow or background: just the image with the text under it).
+- **Title position**: below the image, above it, or over it on a dark gradient.
+- **Text alignment**: left, center or right.
+- **Hover effect**: lift, zoom, glow or *None*, which turns off every change on hover. The Showcase has *Zoom image* or *None* too.
+
+## Cache
+
+The finished HTML of each block is cached (in the object cache when the site has one, in a transient otherwise) for a day, per language. Saving or deleting a product, editing a category, tag or brand, changing a term image or the WooCommerce order of terms renews it at once. Blocks in random order are never cached. Turn it off under **WooCommerce → Settings → Products → Cache the HTML of the blocks**, or per block with a filter (for example when one of the filters below shows different terms to different visitors).
+
 ## Requirements
 
 - WordPress 6.8+
@@ -92,6 +103,16 @@ add_filter( 'woo_taxonomy_blocks_grid_term', function ( $term, $attributes ) {
 add_filter( 'woo_taxonomy_blocks_showcase_term', function ( $term, $attributes ) {
 	return $term;
 }, 10, 2 );
+
+// Whether to cache a block ('grid' or 'showcase').
+add_filter( 'woo_taxonomy_blocks_cache_enabled', function ( $enabled, $block, $attributes ) {
+	return $enabled;
+}, 10, 3 );
+
+// How long to cache a block, in seconds (at least 60).
+add_filter( 'woo_taxonomy_blocks_cache_expiration', function ( $seconds, $block, $attributes ) {
+	return $seconds;
+}, 10, 3 );
 ```
 
 ### CSS custom properties
