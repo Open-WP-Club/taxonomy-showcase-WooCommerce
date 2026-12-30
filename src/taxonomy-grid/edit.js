@@ -2,7 +2,7 @@ import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls, PanelColorSettings } from '@wordpress/block-editor';
 import { PanelBody, SelectControl, RangeControl, ToggleControl, TextControl } from '@wordpress/components';
 import ServerSideRender from '@wordpress/server-side-render';
-import { TaxonomySelect, ExcludeTermIdsControl, PlaceholderImagePanel, EmptyPlaceholder, TermPicker, orderbyOptions } from '../shared/controls';
+import { TaxonomySelect, ExcludeTermIdsControl, PlaceholderImagePanel, EmptyPlaceholder, TermPicker, TermLimitControl, orderbyOptions } from '../shared/controls';
 
 export default function Edit( { attributes, setAttributes } ) {
 	const blockProps = useBlockProps();
@@ -44,12 +44,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ termIds }
 						onChange={ ( ids ) => setAttributes( { termIds: ids } ) }
 					/>
-					<RangeControl
-						__next40pxDefaultSize
-						label={ __( 'Number of terms', 'taxonomy-showcase-woocommerce' ) }
+					<TermLimitControl
 						value={ limit }
-						min={ 1 }
-						max={ 24 }
+						fallback={ 6 }
+						picked={ termIds.length > 0 }
 						onChange={ ( val ) => setAttributes( { limit: val } ) }
 					/>
 					<SelectControl

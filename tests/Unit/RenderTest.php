@@ -164,7 +164,7 @@ class RenderTest extends TestCase {
 
 		$this->assertSame( array( 5, 7, 2 ), $this->query['include'] );
 		$this->assertSame( array( 9 ), $this->query['exclude'] );
-		$this->assertSame( 12, $this->query['number'] );
+		$this->assertSame( 0, $this->query['number'], 'every picked term is shown' );
 		$this->assertSame( 'count', $this->query['orderby'] );
 		$this->assertSame( 'DESC', $this->query['order'] );
 	}
@@ -174,13 +174,13 @@ class RenderTest extends TestCase {
 			array(
 				'orderby' => 'meta_value; DROP',
 				'order'   => 'sideways',
-				'limit'   => 0,
+				'limit'   => -5,
 			)
 		);
 
 		$this->assertSame( 'name', $this->query['orderby'] );
 		$this->assertSame( 'ASC', $this->query['order'] );
-		$this->assertSame( 1, $this->query['number'] );
+		$this->assertSame( 0, $this->query['number'] );
 	}
 
 	public function test_grid_keeps_css_injection_out_of_the_style_attribute(): void {
@@ -583,5 +583,69 @@ class RenderTest extends TestCase {
 
 		$this->assertStringContainsString( '<p class="wtb-card__description">Обувки description</p>', $html );
 		$this->assertStringContainsString( '<span class="wtb-card__name">Обувки</span>', $html );
+	}
+
+	// ── Number of terms ───────────────────────────────────────────────────────
+
+	public function test_limit_zero_shows_every_term(): void {
+		tswc_render_taxonomy_grid( array( 'limit' => 0 ) );
+		$this->assertSame( 0, $this->query['number'] );
+
+		tswc_render_taxonomy_showcase( array( 'limit' => 0 ) );
+		$this->assertSame( 0, $this->query['number'] );
+	}
+
+	public function test_limit_has_no_upper_bound(): void {
+		tswc_render_taxonomy_grid( array( 'limit' => 500 ) );
+		$this->assertSame( 500, $this->query['number'] );
+	}
+
+	public function test_a_broken_limit_uses_the_default(): void {
+		tswc_render_taxonomy_grid( array( 'limit' => 'lots' ) );
+		$this->assertSame( 6, $this->query['number'] );
+
+		tswc_render_taxonomy_showcase( array( 'limit' => null ) );
+		$this->assertSame( 3, $this->query['number'] );
+	}
+
+	public function test_random_order_of_all_terms_keeps_them_all(): void {
+		$this->terms(
+			array(
+				'A' => 1,
+				'B' => 1,
+				'C' => 1,
+				'D' => 1,
+			)
+		);
+
+		$html = tswc_render_taxonomy_grid(
+			array(
+				'orderby' => 'random',
+				'limit'   => 0,
+			)
+		);
+
+		$this->assertSame( 0, $this->query['number'] );
+		$this->assertSame( 4, substr_count( $html, 'class="wtb-card"' ) );
+	}
+
+	public function test_random_order_of_picked_terms_keeps_them_all(): void {
+		$this->terms(
+			array(
+				'A' => 1,
+				'B' => 1,
+				'C' => 1,
+			)
+		);
+
+		$html = tswc_render_taxonomy_showcase(
+			array(
+				'orderby' => 'random',
+				'termIds' => array( 101, 102, 103 ),
+				'limit'   => 1,
+			)
+		);
+
+		$this->assertSame( 3, substr_count( $html, 'class="wtb-showcase-item"' ) );
 	}
 }

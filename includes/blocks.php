@@ -88,6 +88,18 @@ function tswc_sanitize_ids( $value ): array {
 }
 
 /**
+ * How many terms a block shows: the "Number of terms", or 0 for all of them
+ * ("Show all terms" stores 0).
+ *
+ * @param array<string, mixed> $attributes Block attributes.
+ * @param int                  $fallback   The block's default number.
+ */
+function tswc_term_limit( array $attributes, int $fallback ): int {
+	$limit = $attributes['limit'] ?? $fallback;
+	return is_numeric( $limit ) ? max( 0, (int) $limit ) : $fallback;
+}
+
+/**
  * The get_terms() arguments shared by both blocks.
  *
  * @param array<string, mixed> $attributes Block attributes.
@@ -98,14 +110,16 @@ function tswc_term_query_args( array $attributes, array $defaults ): array {
 	$args = array(
 		'taxonomy'   => (string) ( $attributes['taxonomy'] ?? 'product_cat' ),
 		'hide_empty' => (bool) ( $attributes['hideEmpty'] ?? true ),
-		'number'     => max( 1, (int) ( $attributes['limit'] ?? $defaults['limit'] ) ),
+		'number'     => tswc_term_limit( $attributes, $defaults['limit'] ),
 		'orderby'    => tswc_sanitize_choice( $attributes['orderby'] ?? null, TSWC_ORDERBY, $defaults['orderby'] ),
 		'order'      => tswc_sanitize_choice( strtoupper( (string) ( $attributes['order'] ?? '' ) ), array( 'ASC', 'DESC' ), $defaults['order'] ),
 	);
 
+	// Picked terms are all shown, whatever the number of terms says.
 	$include = tswc_sanitize_ids( $attributes['termIds'] ?? array() );
 	if ( $include ) {
 		$args['include'] = $include;
+		$args['number']  = 0;
 	}
 
 	$exclude = tswc_sanitize_ids( $attributes['excludeTermIds'] ?? array() );
@@ -125,10 +139,13 @@ function tswc_term_query_args( array $attributes, array $defaults ): array {
 		$args['order'] = 'ASC';
 	}
 
-	// Random: fetch up to TSWC_RANDOM_POOL terms and pick from them after the query.
+	// Random: fetch up to TSWC_RANDOM_POOL terms (all of them when the block
+	// shows all) and pick from them after the query.
 	if ( 'random' === $args['orderby'] ) {
 		$args['orderby'] = 'name';
-		$args['number']  = max( $args['number'], TSWC_RANDOM_POOL );
+		if ( $args['number'] > 0 ) {
+			$args['number'] = max( $args['number'], TSWC_RANDOM_POOL );
+		}
 	}
 
 	return $args;
@@ -150,7 +167,10 @@ function tswc_get_block_terms( array $query_args, array $attributes, int $fallba
 	}
 	if ( 'random' === ( $attributes['orderby'] ?? '' ) ) {
 		shuffle( $terms );
-		$terms = array_slice( $terms, 0, max( 1, (int) ( $attributes['limit'] ?? $fallback ) ) );
+		$limit = empty( $query_args['include'] ) ? tswc_term_limit( $attributes, $fallback ) : 0;
+		if ( $limit > 0 ) {
+			$terms = array_slice( $terms, 0, $limit );
+		}
 	}
 	return array_values( $terms );
 }

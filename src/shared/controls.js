@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { MediaUploadCheck, MediaUpload } from '@wordpress/block-editor';
-import { PanelBody, SelectControl, Spinner, TextControl, Button, FormTokenField, BaseControl } from '@wordpress/components';
+import { PanelBody, SelectControl, Spinner, TextControl, Button, FormTokenField, BaseControl, RangeControl, ToggleControl } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { useState, useEffect } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
@@ -252,5 +252,47 @@ export function TermPicker( { taxonomy, value, onChange } ) {
 				</ol>
 			) }
 		</BaseControl>
+	);
+}
+
+/**
+ * "Number of terms" with a "Show all terms" toggle. 0 means all of them.
+ * Picked terms are always all shown, so it hides itself then.
+ *
+ * @param {Object}   props          Props.
+ * @param {number}   props.value    The limit attribute, 0 for all.
+ * @param {number}   props.fallback The number to go back to when "Show all" is turned off.
+ * @param {boolean}  props.picked   Whether terms are picked.
+ * @param {Function} props.onChange Called with the new limit.
+ */
+export function TermLimitControl( { value, fallback, picked, onChange } ) {
+	if ( picked ) {
+		return (
+			<p className="components-base-control__help">
+				{ __( 'Every picked term is shown.', 'taxonomy-showcase-woocommerce' ) }
+			</p>
+		);
+	}
+	const all = value === 0;
+	return (
+		<>
+			<ToggleControl
+				__nextHasNoMarginBottom
+				label={ __( 'Show all terms', 'taxonomy-showcase-woocommerce' ) }
+				checked={ all }
+				onChange={ ( on ) => onChange( on ? 0 : fallback ) }
+			/>
+			{ ! all && (
+				<RangeControl
+					__next40pxDefaultSize
+					__nextHasNoMarginBottom
+					label={ __( 'Number of terms', 'taxonomy-showcase-woocommerce' ) }
+					value={ value }
+					min={ 1 }
+					max={ 100 }
+					onChange={ ( val ) => onChange( val ?? fallback ) }
+				/>
+			) }
+		</>
 	);
 }
