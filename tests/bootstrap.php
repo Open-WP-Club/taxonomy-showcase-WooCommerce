@@ -1,38 +1,55 @@
 <?php
+/**
+ * PHPUnit bootstrap: Brain Monkey stands in for WordPress.
+ *
+ * @package Taxonomy_Showcase_WooCommerce
+ */
 
 declare( strict_types=1 );
 
-require_once __DIR__ . '/../../vendor/autoload.php';
+require_once __DIR__ . '/../vendor/autoload.php';
 
-// Minimal constant expected by the plugin files.
-if ( ! defined( 'ABSPATH' ) ) {
-    define( 'ABSPATH', __DIR__ . '/' );
-}
+define( 'ABSPATH', __DIR__ . '/' );
+define( 'TSWC_VERSION', 'test' );
+define( 'TSWC_FILE', dirname( __DIR__ ) . '/taxonomy-showcase-woocommerce.php' );
+define( 'TSWC_DIR', dirname( __DIR__ ) . '/' );
+define( 'TSWC_URL', 'https://shop.test/wp-content/plugins/taxonomy-showcase-woocommerce/' );
 
 /**
- * Minimal WP class stubs — just the properties the plugin reads.
+ * The WordPress classes the plugin reads, with only the properties it uses.
  */
 class WP_Term {
-    public int    $term_id     = 0;
-    public string $taxonomy    = '';
-    public string $name        = '';
-    public int    $count       = 0;
-    public string $description = '';
+	public int $term_id        = 0;
+	public string $taxonomy    = '';
+	public string $name        = '';
+	public string $slug        = '';
+	public int $count          = 0;
+	public string $description = '';
 }
 
 class WP_Error {
-    public function __construct( private readonly string $message = '' ) {}
-    public function get_error_message(): string { return $this->message; }
+	public function __construct( private readonly string $message = '' ) {}
+	public function get_error_message(): string {
+		return $this->message;
+	}
+}
+
+class WP_Post {
+	public int $ID = 0;
 }
 
 /**
- * No-op stubs for WP registration APIs called at module load time.
- * The callbacks themselves are tested directly; we never fire these hooks.
+ * WordPress's remove_accents(), close enough for the tests: drops the marks
+ * from Latin letters and leaves other alphabets as they are.
+ *
+ * @param string $text Text.
  */
-function add_action( ...$args ): void {}
-function add_filter( ...$args ): void {}
+function remove_accents( $text ) {
+	return preg_replace( '/\p{Mn}+/u', '', Normalizer::normalize( (string) $text, Normalizer::FORM_D ) );
+}
 
-// Include the plugin files under test.
-require_once __DIR__ . '/../../includes/class-term-image.php';
-require_once __DIR__ . '/../../includes/term-image-fields.php';
-require_once __DIR__ . '/../../includes/rest-api.php';
+require_once TSWC_DIR . 'includes/class-tswc-term-image.php';
+require_once TSWC_DIR . 'includes/term-image-fields.php';
+require_once TSWC_DIR . 'includes/rest-api.php';
+require_once TSWC_DIR . 'includes/blocks.php';
+require_once TSWC_DIR . 'includes/admin.php';

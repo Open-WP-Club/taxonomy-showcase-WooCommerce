@@ -26,8 +26,10 @@
     "overlayColor":      { "type": "string",  "default": "#000000" },
     "overlayOpacity":    { "type": "integer", "default": 40 },
     "textColor":         { "type": "string",  "default": "#ffffff" },
+    "showName":          { "type": "boolean", "default": true },
     "showCount":         { "type": "boolean", "default": true },
     "showDescription":   { "type": "boolean", "default": true },
+    "showButton":        { "type": "boolean", "default": true },
     "buttonText":        { "type": "string",  "default": "Shop Now" },
     "buttonStyle":       { "type": "string",  "default": "outline" },
     "showProducts":      { "type": "boolean", "default": false },
@@ -36,7 +38,7 @@
     "placeholderColor":  { "type": "string",  "default": "#cccccc" },
     "excludeTermIds":    { "type": "array",   "default": [], "items": { "type": "integer" } }
   },
-  "textdomain": "woo-taxonomy-blocks",
+  "textdomain": "taxonomy-showcase-woocommerce",
   "editorScript": "file:./index.js",
   "style": "file:./style-index.css",
   "render": "file:./render.php"

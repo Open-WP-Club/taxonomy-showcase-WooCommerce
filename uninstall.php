@@ -6,7 +6,7 @@
  *
  * The images chosen for categories, tags and attributes are removed; the media files stay in the library.
  *
- * @package Woo_Taxonomy_Blocks
+ * @package Taxonomy_Showcase_WooCommerce
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
@@ -16,9 +16,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 /**
  * Remove the plugin's data from the current site.
  */
-function wtb_uninstall_site() {
-	global $wpdb;
-
+function tswc_uninstall_site() {
 	if ( 'yes' === get_option( 'wtb_keep_data' ) ) {
 		return;
 	}
@@ -34,11 +32,11 @@ if ( is_multisite() ) {
 			'fields' => 'ids',
 			'number' => 0,
 		)
-	) as $wtb_site_id ) {
-		switch_to_blog( $wtb_site_id );
-		wtb_uninstall_site();
+	) as $tswc_site_id ) {
+		switch_to_blog( $tswc_site_id );
+		tswc_uninstall_site();
 		restore_current_blog();
 	}
 } else {
-	wtb_uninstall_site();
+	tswc_uninstall_site();
 }

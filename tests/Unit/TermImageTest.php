@@ -11,6 +11,7 @@ class TermImageTest extends TestCase {
     protected function setUp(): void {
         parent::setUp();
         Monkey\setUp();
+		TSWC_Term_Image::reset_cache();
     }
 
     protected function tearDown(): void {
@@ -35,7 +36,7 @@ class TermImageTest extends TestCase {
             ->once()
             ->andReturn( 42 );
 
-        $this->assertSame( 42, WTB_Term_Image::get_id( $this->term( 101 ) ) );
+        $this->assertSame( 42, TSWC_Term_Image::get_id( $this->term( 101 ) ) );
     }
 
     public function test_get_id_falls_back_to_wtb_image_id_when_no_thumbnail(): void {
@@ -44,7 +45,7 @@ class TermImageTest extends TestCase {
         Functions\expect( 'get_term_meta' )
             ->with( 102, 'wtb_image_id', true )->once()->andReturn( 99 );
 
-        $this->assertSame( 99, WTB_Term_Image::get_id( $this->term( 102 ) ) );
+        $this->assertSame( 99, TSWC_Term_Image::get_id( $this->term( 102 ) ) );
     }
 
     public function test_get_id_falls_back_to_first_product_featured_image(): void {
@@ -55,7 +56,7 @@ class TermImageTest extends TestCase {
         Functions\expect( 'get_posts' )->once()->andReturn( [ 55 ] );
         Functions\expect( 'get_post_thumbnail_id' )->once()->with( 55 )->andReturn( 77 );
 
-        $this->assertSame( 77, WTB_Term_Image::get_id( $this->term( 103 ) ) );
+        $this->assertSame( 77, TSWC_Term_Image::get_id( $this->term( 103 ) ) );
     }
 
     public function test_get_id_returns_zero_when_no_image_anywhere(): void {
@@ -65,7 +66,7 @@ class TermImageTest extends TestCase {
             ->with( 104, 'wtb_image_id', true )->once()->andReturn( 0 );
         Functions\expect( 'get_posts' )->once()->andReturn( [] );
 
-        $this->assertSame( 0, WTB_Term_Image::get_id( $this->term( 104 ) ) );
+        $this->assertSame( 0, TSWC_Term_Image::get_id( $this->term( 104 ) ) );
     }
 
     public function test_get_id_caches_result_so_get_posts_fires_only_once(): void {
@@ -77,8 +78,8 @@ class TermImageTest extends TestCase {
         Functions\expect( 'get_posts' )->once()->andReturn( [] );
 
         $term = $this->term( 105 );
-        WTB_Term_Image::get_id( $term );
-        WTB_Term_Image::get_id( $term ); // cache hit — no extra DB calls
+        TSWC_Term_Image::get_id( $term );
+        TSWC_Term_Image::get_id( $term ); // cache hit — no extra DB calls
         $this->addToAssertionCount( 1 ); // Brain Monkey verifies call counts in tearDown
     }
 
@@ -92,7 +93,7 @@ class TermImageTest extends TestCase {
 
         $this->assertSame(
             'https://example.com/img.jpg',
-            WTB_Term_Image::get_url( $this->term( 106 ) )
+            TSWC_Term_Image::get_url( $this->term( 106 ) )
         );
     }
 
@@ -107,7 +108,7 @@ class TermImageTest extends TestCase {
 
         $this->assertSame(
             'https://example.com/placeholder.jpg',
-            WTB_Term_Image::get_url( $this->term( 107 ), 'medium', 9 )
+            TSWC_Term_Image::get_url( $this->term( 107 ), 'medium', 9 )
         );
     }
 
@@ -118,7 +119,7 @@ class TermImageTest extends TestCase {
             ->with( 108, 'wtb_image_id', true )->andReturn( 0 );
         Functions\expect( 'get_posts' )->once()->andReturn( [] );
 
-        $this->assertSame( '', WTB_Term_Image::get_url( $this->term( 108 ) ) );
+        $this->assertSame( '', TSWC_Term_Image::get_url( $this->term( 108 ) ) );
     }
 
     // ── get_srcset() ─────────────────────────────────────────────────────────
@@ -131,7 +132,7 @@ class TermImageTest extends TestCase {
 
         $this->assertSame(
             'img-300.jpg 300w, img-600.jpg 600w',
-            WTB_Term_Image::get_srcset( $this->term( 109 ) )
+            TSWC_Term_Image::get_srcset( $this->term( 109 ) )
         );
     }
 
@@ -142,6 +143,6 @@ class TermImageTest extends TestCase {
             ->with( 110, 'wtb_image_id', true )->andReturn( 0 );
         Functions\expect( 'get_posts' )->once()->andReturn( [] );
 
-        $this->assertSame( '', WTB_Term_Image::get_srcset( $this->term( 110 ) ) );
+        $this->assertSame( '', TSWC_Term_Image::get_srcset( $this->term( 110 ) ) );
     }
 }

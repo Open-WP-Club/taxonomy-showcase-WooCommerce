@@ -1,8 +1,30 @@
 <?php
+/**
+ * Finds the image to show for a term.
+ *
+ * @package Taxonomy_Showcase_WooCommerce
+ */
 
 defined( 'ABSPATH' ) || exit;
 
-class WTB_Term_Image {
+/**
+ * Term image lookup with a fallback chain.
+ */
+class TSWC_Term_Image {
+
+	/**
+	 * Image IDs found in this request, by taxonomy and term ID.
+	 *
+	 * @var array<string, int>
+	 */
+	private static array $cache = array();
+
+	/**
+	 * Forget the images found so far.
+	 */
+	public static function reset_cache(): void {
+		self::$cache = array();
+	}
 
 	/**
 	 * Returns the attachment ID for a term's image using a fallback chain:
@@ -11,11 +33,9 @@ class WTB_Term_Image {
 	 * 3. Featured image of the first product in the term
 	 */
 	public static function get_id( WP_Term $term ): int {
-		static $cache = [];
-
 		$key = $term->taxonomy . '_' . $term->term_id;
-		if ( array_key_exists( $key, $cache ) ) {
-			return $cache[ $key ];
+		if ( array_key_exists( $key, self::$cache ) ) {
+			return self::$cache[ $key ];
 		}
 
 		$id = (int) get_term_meta( $term->term_id, 'thumbnail_id', true );
@@ -25,17 +45,18 @@ class WTB_Term_Image {
 
 		if ( ! $id ) {
 			$products = get_posts(
-				[
+				array(
 					'post_type'      => 'product',
 					'posts_per_page' => 1,
 					'fields'         => 'ids',
-					'tax_query'      => [
-						[
+					'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- one product ID, cached per term.
+						array(
 							'taxonomy' => $term->taxonomy,
 							'terms'    => $term->term_id,
-						],
-					],
-				]
+						),
+					),
+					'post_status'    => 'publish',
+				)
 			);
 
 			if ( $products ) {
@@ -43,7 +64,7 @@ class WTB_Term_Image {
 			}
 		}
 
-		$cache[ $key ] = $id;
+		self::$cache[ $key ] = $id;
 		return $id;
 	}
 

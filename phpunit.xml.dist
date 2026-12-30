@@ -2,17 +2,27 @@
 <phpunit
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
-    bootstrap="tests/php/bootstrap.php"
+    bootstrap="tests/bootstrap.php"
+    cacheDirectory=".phpunit.cache"
     colors="true"
+    displayDetailsOnTestsThatTriggerDeprecations="true"
+    displayDetailsOnTestsThatTriggerWarnings="true"
+    displayDetailsOnPhpunitDeprecations="true"
+    failOnRisky="true"
+    failOnWarning="true"
+    failOnDeprecation="true"
+    failOnPhpunitDeprecation="true"
 >
     <testsuites>
         <testsuite name="Unit">
-            <directory>tests/php</directory>
+            <directory suffix="Test.php">tests/Unit</directory>
         </testsuite>
     </testsuites>
+
     <source>
         <include>
             <directory suffix=".php">includes</directory>
+            <file>taxonomy-showcase-woocommerce.php</file>
         </include>
     </source>
 </phpunit>

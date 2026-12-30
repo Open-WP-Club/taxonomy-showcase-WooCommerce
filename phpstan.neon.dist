@@ -7,3 +7,5 @@ parameters:
 		- uninstall.php
 		- includes
 		- src
+	scanFiles:
+		- vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
