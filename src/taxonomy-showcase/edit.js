@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls, PanelColorSettings } from '@wordpress/block-editor';
-import { PanelBody, SelectControl, RangeControl, ToggleControl, TextControl } from '@wordpress/components';
+import { Disabled, PanelBody, SelectControl, RangeControl, ToggleControl, TextControl } from '@wordpress/components';
 import ServerSideRender from '@wordpress/server-side-render';
 import { TaxonomySelect, ExcludeTermIdsControl, PlaceholderImagePanel, EmptyPlaceholder, TermPicker, TermLimitControl, orderbyOptions } from '../shared/controls';
 
@@ -232,11 +232,15 @@ export default function Edit( { attributes, setAttributes } ) {
 				/>
 			</InspectorControls>
 
-			<ServerSideRender
-				block="woo-taxonomy-blocks/taxonomy-showcase"
-				attributes={ attributes }
-				EmptyResponsePlaceholder={ EmptyPlaceholder }
-			/>
+			{ /* The preview is not interactive: a click on a card or a product
+			   would load that page inside the editor canvas. */ }
+			<Disabled>
+				<ServerSideRender
+					block="woo-taxonomy-blocks/taxonomy-showcase"
+					attributes={ attributes }
+					EmptyResponsePlaceholder={ EmptyPlaceholder }
+				/>
+			</Disabled>
 		</div>
 	);
 }
