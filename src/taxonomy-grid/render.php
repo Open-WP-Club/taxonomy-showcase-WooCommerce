@@ -9,26 +9,26 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$taxonomy          = $attributes['taxonomy']          ?? 'product_cat';
-$term_ids          = $attributes['termIds']           ?? [];
-$limit             = max( 1, (int) ( $attributes['limit']   ?? 6 ) );
-$orderby           = $attributes['orderby']           ?? 'name';
-$order             = strtoupper( $attributes['order'] ?? 'ASC' );
-$hide_empty        = (bool) ( $attributes['hideEmpty']        ?? true );
-$columns           = max( 1, min( 6, (int) ( $attributes['columns'] ?? 3 ) ) );
-$aspect_ratio      = $attributes['aspectRatio']       ?? '4/3';
-$image_size        = $attributes['imageSize']         ?? 'medium';
-$show_count        = (bool) ( $attributes['showCount']        ?? true );
-$show_description  = (bool) ( $attributes['showDescription']  ?? false );
-$border_radius     = (int) ( $attributes['cardBorderRadius']  ?? 8 );
-$card_shadow       = (bool) ( $attributes['cardShadow']       ?? true );
-$hover_effect      = $attributes['hoverEffect']       ?? 'lift';
-$placeholder_id    = (int) ( $attributes['placeholderImageId'] ?? 0 );
-$placeholder_color = $attributes['placeholderColor']  ?? '#f0f0f0';
-$show_alphabet     = (bool) ( $attributes['showAlphabetFilter'] ?? false );
-$show_search       = (bool) ( $attributes['showSearch']         ?? false );
+$taxonomy           = $attributes['taxonomy'] ?? 'product_cat';
+$term_ids           = $attributes['termIds'] ?? [];
+$limit              = max( 1, (int) ( $attributes['limit'] ?? 6 ) );
+$orderby            = $attributes['orderby'] ?? 'name';
+$order              = strtoupper( $attributes['order'] ?? 'ASC' );
+$hide_empty         = (bool) ( $attributes['hideEmpty'] ?? true );
+$columns            = max( 1, min( 6, (int) ( $attributes['columns'] ?? 3 ) ) );
+$aspect_ratio       = $attributes['aspectRatio'] ?? '4/3';
+$image_size         = $attributes['imageSize'] ?? 'medium';
+$show_count         = (bool) ( $attributes['showCount'] ?? true );
+$show_description   = (bool) ( $attributes['showDescription'] ?? false );
+$border_radius      = (int) ( $attributes['cardBorderRadius'] ?? 8 );
+$card_shadow        = (bool) ( $attributes['cardShadow'] ?? true );
+$hover_effect       = $attributes['hoverEffect'] ?? 'lift';
+$placeholder_id     = (int) ( $attributes['placeholderImageId'] ?? 0 );
+$placeholder_color  = $attributes['placeholderColor'] ?? '#f0f0f0';
+$show_alphabet      = (bool) ( $attributes['showAlphabetFilter'] ?? false );
+$show_search        = (bool) ( $attributes['showSearch'] ?? false );
 $search_placeholder = $attributes['searchPlaceholder'] ?? '';
-$exclude_term_ids  = array_map( 'absint', $attributes['excludeTermIds'] ?? [] );
+$exclude_term_ids   = array_map( 'absint', $attributes['excludeTermIds'] ?? [] );
 
 if ( ! taxonomy_exists( $taxonomy ) ) {
 	if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
@@ -75,27 +75,39 @@ if ( is_wp_error( $terms ) || empty( $terms ) ) {
 
 // ── Wrapper attributes ────────────────────────────────────────────────────────
 
-$css_vars = implode( ';', [
-	'--wtb-columns:'           . $columns,
-	'--wtb-aspect-ratio:'      . esc_attr( $aspect_ratio ),
-	'--wtb-border-radius:'     . $border_radius . 'px',
-	'--wtb-placeholder-color:' . esc_attr( $placeholder_color ),
-] );
+$css_vars = implode(
+	';',
+	[
+		'--wtb-columns:' . $columns,
+		'--wtb-aspect-ratio:' . esc_attr( $aspect_ratio ),
+		'--wtb-border-radius:' . $border_radius . 'px',
+		'--wtb-placeholder-color:' . esc_attr( $placeholder_color ),
+	]
+);
 
-$classes = implode( ' ', array_filter( [
-	'wtb-taxonomy-grid',
-	'wtb-columns-' . $columns,
-	'wtb-hover-' . sanitize_html_class( $hover_effect ),
-	$card_shadow     ? 'wtb-has-shadow'  : '',
-	$show_alphabet   ? 'wtb-has-alphabet' : '',
-] ) );
+$classes = implode(
+	' ',
+	array_filter(
+		[
+			'wtb-taxonomy-grid',
+			'wtb-columns-' . $columns,
+			'wtb-hover-' . sanitize_html_class( $hover_effect ),
+			$card_shadow ? 'wtb-has-shadow' : '',
+			$show_alphabet ? 'wtb-has-alphabet' : '',
+		]
+	)
+);
 
 $wrapper_extra = [
 	'class' => $classes,
 	'style' => $css_vars,
 ];
-if ( $show_alphabet ) $wrapper_extra['data-alpha'] = '1';
-if ( $show_search )   $wrapper_extra['data-search'] = '1';
+if ( $show_alphabet ) {
+	$wrapper_extra['data-alpha'] = '1';
+}
+if ( $show_search ) {
+	$wrapper_extra['data-search'] = '1';
+}
 
 $wrapper_attrs = get_block_wrapper_attributes( $wrapper_extra );
 
@@ -172,13 +184,15 @@ if ( $show_alphabet ) {
 		$letter = preg_match( '/^[A-Z]$/', $first ) ? $first : '#';
 
 		$term_link = get_term_link( $term );
-		if ( is_wp_error( $term_link ) ) continue;
+		if ( is_wp_error( $term_link ) ) {
+			continue;
+		}
 
 		$grouped[ $letter ][] = [
-			'term'       => $term,
-			'term_link'  => $term_link,
-			'image_url'  => WTB_Term_Image::get_url( $term, $image_size, $placeholder_id ),
-			'srcset'     => WTB_Term_Image::get_srcset( $term, $image_size, $placeholder_id ),
+			'term'      => $term,
+			'term_link' => $term_link,
+			'image_url' => WTB_Term_Image::get_url( $term, $image_size, $placeholder_id ),
+			'srcset'    => WTB_Term_Image::get_srcset( $term, $image_size, $placeholder_id ),
 		];
 	}
 
@@ -190,7 +204,7 @@ if ( $show_alphabet ) {
 		$grouped['#'] = $other;
 	}
 
-	$block_uid     = wp_unique_id( 'wtb-grid-' );
+	$block_uid      = wp_unique_id( 'wtb-grid-' );
 	$active_letters = array_filter( array_keys( $grouped ), static fn( $l ) => $l !== '#' );
 
 	// ── Alphabet nav ──────────────────────────────────────────────────────────
@@ -235,14 +249,15 @@ if ( $show_alphabet ) {
 
 		echo '</div></div>';
 	}
-
 } else {
 
 	foreach ( $terms as $term ) {
 		$term = apply_filters( 'woo_taxonomy_blocks_grid_term', $term, $attributes );
 
 		$term_link = get_term_link( $term );
-		if ( is_wp_error( $term_link ) ) continue;
+		if ( is_wp_error( $term_link ) ) {
+			continue;
+		}
 
 		$card = $render_card(
 			$term,

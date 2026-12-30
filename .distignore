@@ -16,3 +16,4 @@ node_modules
 /phpunit.xml.dist
 .DS_Store
 *.log
+/phpcs.baseline.xml

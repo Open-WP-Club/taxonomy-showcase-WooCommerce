@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<ruleset name="woo-taxonomy-blocks">
+	<description>Coding standard for woo-taxonomy-blocks: the shared Open WP Club rules.</description>
+
+	<file>taxonomy-showcase-woocommerce.php</file>
+	<file>uninstall.php</file>
+	<file>includes</file>
+	<file>src</file>
+
+	<rule ref="OpenWPClub"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="woo-taxonomy-blocks"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="wtb"/>
+				<element value="woo_taxonomy_blocks"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

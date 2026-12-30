@@ -1,0 +1,9 @@
+includes:
+	- vendor/openwpclub/dev-tools/phpstan/openwpclub.neon
+
+parameters:
+	paths:
+		- taxonomy-showcase-woocommerce.php
+		- uninstall.php
+		- includes
+		- src

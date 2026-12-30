@@ -24,15 +24,19 @@ class WTB_Term_Image {
 		}
 
 		if ( ! $id ) {
-			$products = get_posts( [
-				'post_type'      => 'product',
-				'posts_per_page' => 1,
-				'fields'         => 'ids',
-				'tax_query'      => [ [
-					'taxonomy' => $term->taxonomy,
-					'terms'    => $term->term_id,
-				] ],
-			] );
+			$products = get_posts(
+				[
+					'post_type'      => 'product',
+					'posts_per_page' => 1,
+					'fields'         => 'ids',
+					'tax_query'      => [
+						[
+							'taxonomy' => $term->taxonomy,
+							'terms'    => $term->term_id,
+						],
+					],
+				]
+			);
 
 			if ( $products ) {
 				$id = (int) get_post_thumbnail_id( $products[0] );
@@ -52,7 +56,9 @@ class WTB_Term_Image {
 
 		if ( $id ) {
 			$src = wp_get_attachment_image_url( $id, $size );
-			if ( $src ) return $src;
+			if ( $src ) {
+				return $src;
+			}
 		}
 
 		return '';
@@ -67,7 +73,9 @@ class WTB_Term_Image {
 
 		if ( $id ) {
 			$srcset = wp_get_attachment_image_srcset( $id, $size );
-			if ( $srcset ) return $srcset;
+			if ( $srcset ) {
+				return $srcset;
+			}
 		}
 
 		return '';
