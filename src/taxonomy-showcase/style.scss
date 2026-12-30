@@ -1,4 +1,5 @@
-.wp-block-woo-taxonomy-blocks-taxonomy-showcase {
+// The rendered element, not the block wrapper (see the grid styles).
+.wtb-taxonomy-showcase {
 	--wtb-overlay-color: #000;
 	--wtb-overlay-opacity: 0.4;
 	--wtb-text-color: #fff;
@@ -106,21 +107,21 @@
 	&.wtb-btn-outline .wtb-showcase-item__button {
 		border: 2px solid var(--wtb-text-color);
 		color: var(--wtb-text-color);
+	}
 
-		.wtb-showcase-item__link:hover & {
-			background: var(--wtb-text-color);
-			color: #000;
-		}
+	&.wtb-btn-outline .wtb-showcase-item__link:hover .wtb-showcase-item__button {
+		background: var(--wtb-text-color);
+		color: #000;
 	}
 
 	&.wtb-btn-filled .wtb-showcase-item__button {
 		background: var(--wtb-text-color);
 		color: #000;
 		border: 2px solid transparent;
+	}
 
-		.wtb-showcase-item__link:hover & {
-			opacity: 0.85;
-		}
+	&.wtb-btn-filled .wtb-showcase-item__link:hover .wtb-showcase-item__button {
+		opacity: 0.85;
 	}
 
 	&.wtb-btn-text .wtb-showcase-item__button {
@@ -130,6 +131,45 @@
 		color: var(--wtb-text-color);
 		text-decoration: underline;
 		text-underline-offset: 3px;
+	}
+
+	// No hover effect: the image, the button and the products stay as they are.
+	&.wtb-hover-none {
+		.wtb-showcase-item:hover .wtb-showcase-item__image img {
+			transform: none;
+		}
+
+		.wtb-showcase-item__image img,
+		.wtb-showcase-item__button {
+			transition: none;
+		}
+
+		&.wtb-btn-outline .wtb-showcase-item__link:hover .wtb-showcase-item__button {
+			background: transparent;
+			color: var(--wtb-text-color);
+		}
+
+		&.wtb-btn-filled .wtb-showcase-item__link:hover .wtb-showcase-item__button {
+			opacity: 1;
+		}
+
+		.wtb-product-card:hover {
+			background: #fff;
+		}
+	}
+
+	// Only the image: the link fills the panel above the product strip.
+	.wtb-showcase-item--bare {
+		.wtb-showcase-item__content {
+			flex: 1;
+			display: flex;
+			padding: 0;
+		}
+
+		.wtb-showcase-item__link {
+			flex: 1;
+			min-height: var(--wtb-min-height);
+		}
 	}
 
 	// Featured products strip

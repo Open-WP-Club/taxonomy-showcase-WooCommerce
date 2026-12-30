@@ -6,7 +6,7 @@
  *
  * The images chosen for categories, tags and attributes are removed; the media files stay in the library.
  *
- * @package Woo_Taxonomy_Blocks
+ * @package Taxonomy_Showcase_WooCommerce
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
@@ -16,7 +16,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 /**
  * Remove the plugin's data from the current site.
  */
-function wtb_uninstall_site() {
+function tswc_uninstall_site() {
 	global $wpdb;
 
 	if ( 'yes' === get_option( 'wtb_keep_data' ) ) {
@@ -26,6 +26,11 @@ function wtb_uninstall_site() {
 	delete_metadata( 'term', 0, 'wtb_image_id', '', true );
 
 	delete_option( 'wtb_keep_data' );
+	delete_option( 'wtb_cache' );
+	delete_option( 'tswc_cache_version' );
+
+	// The cached block HTML.
+	$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_tswc\\_html\\_%' OR option_name LIKE '\\_transient\\_timeout\\_tswc\\_html\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- removing the plugin's own transients by prefix; the query has no input.
 }
 
 if ( is_multisite() ) {
@@ -34,11 +39,11 @@ if ( is_multisite() ) {
 			'fields' => 'ids',
 			'number' => 0,
 		)
-	) as $wtb_site_id ) {
-		switch_to_blog( $wtb_site_id );
-		wtb_uninstall_site();
+	) as $tswc_site_id ) {
+		switch_to_blog( $tswc_site_id );
+		tswc_uninstall_site();
 		restore_current_blog();
 	}
 } else {
-	wtb_uninstall_site();
+	tswc_uninstall_site();
 }

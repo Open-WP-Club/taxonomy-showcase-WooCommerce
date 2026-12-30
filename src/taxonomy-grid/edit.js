@@ -1,39 +1,11 @@
 import { __ } from '@wordpress/i18n';
-import {
-	useBlockProps,
-	InspectorControls,
-	MediaUploadCheck,
-	MediaUpload,
-	PanelColorSettings,
-} from '@wordpress/block-editor';
-import {
-	PanelBody,
-	SelectControl,
-	RangeControl,
-	ToggleControl,
-	TextControl,
-	Button,
-	Spinner,
-} from '@wordpress/components';
-import { useSelect } from '@wordpress/data';
+import { useBlockProps, InspectorControls, PanelColorSettings } from '@wordpress/block-editor';
+import { PanelBody, SelectControl, RangeControl, ToggleControl, TextControl } from '@wordpress/components';
 import ServerSideRender from '@wordpress/server-side-render';
-import { useState, useEffect } from '@wordpress/element';
-import apiFetch from '@wordpress/api-fetch';
+import { TaxonomySelect, ExcludeTermIdsControl, PlaceholderImagePanel, EmptyPlaceholder, TermPicker, TermLimitControl, orderbyOptions } from '../shared/controls';
 
 export default function Edit( { attributes, setAttributes } ) {
 	const blockProps = useBlockProps();
-	const [ taxonomyOptions, setTaxonomyOptions ] = useState( null );
-
-	useEffect( () => {
-		apiFetch( { path: '/woo-taxonomy-blocks/v1/taxonomies' } )
-			.then( ( data ) => setTaxonomyOptions( data ) )
-			.catch( () =>
-				setTaxonomyOptions( [
-					{ value: 'product_cat', label: __( 'Product Categories', 'woo-taxonomy-blocks' ) },
-				] )
-			);
-	}, [] );
-
 	const {
 		taxonomy,
 		limit,
@@ -54,109 +26,87 @@ export default function Edit( { attributes, setAttributes } ) {
 		showSearch,
 		searchPlaceholder,
 		excludeTermIds,
+		termIds,
+		showName,
+		showImage,
+		imageFit,
+		titlePosition,
+		cardStyle,
+		textAlign,
 	} = attributes;
-
-	const placeholderImageUrl = useSelect(
-		( select ) => {
-			if ( ! placeholderImageId ) return null;
-			return select( 'core' ).getMedia( placeholderImageId )?.source_url ?? null;
-		},
-		[ placeholderImageId ]
-	);
 
 	return (
 		<div { ...blockProps }>
 			<InspectorControls>
 				{ /* ── Content ── */ }
-				<PanelBody title={ __( 'Content', 'woo-taxonomy-blocks' ) } initialOpen={ true }>
-					{ taxonomyOptions === null ? (
-						<Spinner />
-					) : (
-						<SelectControl
-							__next40pxDefaultSize
-							label={ __( 'Taxonomy', 'woo-taxonomy-blocks' ) }
-							value={ taxonomy }
-							options={ taxonomyOptions }
-							onChange={ ( val ) => setAttributes( { taxonomy: val } ) }
-						/>
-					) }
-					<RangeControl
-						__next40pxDefaultSize
-						label={ __( 'Number of terms', 'woo-taxonomy-blocks' ) }
+				<PanelBody title={ __( 'Content', 'taxonomy-showcase-woocommerce' ) } initialOpen={ true }>
+					<TaxonomySelect value={ taxonomy } onChange={ ( val ) => setAttributes( { taxonomy: val, termIds: [] } ) } />
+					<TermPicker
+						key={ taxonomy }
+						taxonomy={ taxonomy }
+						value={ termIds }
+						onChange={ ( ids ) => setAttributes( { termIds: ids } ) }
+					/>
+					<TermLimitControl
 						value={ limit }
-						min={ 1 }
-						max={ 24 }
+						fallback={ 6 }
+						picked={ termIds.length > 0 }
 						onChange={ ( val ) => setAttributes( { limit: val } ) }
 					/>
 					<SelectControl
 						__next40pxDefaultSize
-						label={ __( 'Order by', 'woo-taxonomy-blocks' ) }
+						label={ __( 'Order by', 'taxonomy-showcase-woocommerce' ) }
 						value={ orderby }
-						options={ [
-							{ value: 'name',  label: __( 'Name', 'woo-taxonomy-blocks' ) },
-							{ value: 'count', label: __( 'Product count', 'woo-taxonomy-blocks' ) },
-							{ value: 'id',    label: __( 'ID', 'woo-taxonomy-blocks' ) },
-							{ value: 'slug',  label: __( 'Slug', 'woo-taxonomy-blocks' ) },
-						] }
+						options={ orderbyOptions() }
 						onChange={ ( val ) => setAttributes( { orderby: val } ) }
 					/>
 					<SelectControl
 						__next40pxDefaultSize
-						label={ __( 'Order', 'woo-taxonomy-blocks' ) }
+						label={ __( 'Order', 'taxonomy-showcase-woocommerce' ) }
 						value={ order }
 						options={ [
-							{ value: 'ASC',  label: __( 'Ascending', 'woo-taxonomy-blocks' ) },
-							{ value: 'DESC', label: __( 'Descending', 'woo-taxonomy-blocks' ) },
+							{ value: 'ASC',  label: __( 'Ascending', 'taxonomy-showcase-woocommerce' ) },
+							{ value: 'DESC', label: __( 'Descending', 'taxonomy-showcase-woocommerce' ) },
 						] }
 						onChange={ ( val ) => setAttributes( { order: val } ) }
 					/>
 					<ToggleControl
-						label={ __( 'Hide empty terms', 'woo-taxonomy-blocks' ) }
+						label={ __( 'Hide empty terms', 'taxonomy-showcase-woocommerce' ) }
 						checked={ hideEmpty }
 						onChange={ ( val ) => setAttributes( { hideEmpty: val } ) }
 					/>
-					<TextControl
-						__next40pxDefaultSize
-						label={ __( 'Exclude term IDs', 'woo-taxonomy-blocks' ) }
-						help={ __( 'Comma-separated term IDs to exclude.', 'woo-taxonomy-blocks' ) }
-						value={ excludeTermIds.join( ', ' ) }
-						onChange={ ( val ) =>
-							setAttributes( {
-								excludeTermIds: val
-									.split( ',' )
-									.map( ( s ) => parseInt( s.trim(), 10 ) )
-									.filter( ( n ) => Number.isFinite( n ) && n > 0 ),
-							} )
-						}
+					<ExcludeTermIdsControl
+						value={ excludeTermIds }
+						onChange={ ( ids ) => setAttributes( { excludeTermIds: ids } ) }
 					/>
 				</PanelBody>
 
 				{ /* ── Layout ── */ }
-				<PanelBody title={ __( 'Layout', 'woo-taxonomy-blocks' ) } initialOpen={ false }>
+				<PanelBody title={ __( 'Layout', 'taxonomy-showcase-woocommerce' ) } initialOpen={ false }>
 					<ToggleControl
-						label={ __( 'Live search', 'woo-taxonomy-blocks' ) }
-						help={ __( 'Show a search input that filters terms as you type.', 'woo-taxonomy-blocks' ) }
+						label={ __( 'Live search', 'taxonomy-showcase-woocommerce' ) }
+						help={ __( 'Show a search input that filters terms as you type.', 'taxonomy-showcase-woocommerce' ) }
 						checked={ showSearch }
 						onChange={ ( val ) => setAttributes( { showSearch: val } ) }
 					/>
 					{ showSearch && (
 						<TextControl
 							__next40pxDefaultSize
-							label={ __( 'Search placeholder text', 'woo-taxonomy-blocks' ) }
+							label={ __( 'Search placeholder text', 'taxonomy-showcase-woocommerce' ) }
 							value={ searchPlaceholder }
-							placeholder={ __( 'Search…', 'woo-taxonomy-blocks' ) }
+							placeholder={ __( 'Search…', 'taxonomy-showcase-woocommerce' ) }
 							onChange={ ( val ) => setAttributes( { searchPlaceholder: val } ) }
 						/>
 					) }
 					<ToggleControl
-						label={ __( 'Alphabet index', 'woo-taxonomy-blocks' ) }
-						help={ __( 'Group terms A–Z with a sticky navigation. Works best with Order by: Name.', 'woo-taxonomy-blocks' ) }
+						label={ __( 'Alphabet index', 'taxonomy-showcase-woocommerce' ) }
+						help={ __( 'Group terms A–Z with a sticky navigation. Works best with Order by: Name.', 'taxonomy-showcase-woocommerce' ) }
 						checked={ showAlphabetFilter }
 						onChange={ ( val ) => setAttributes( { showAlphabetFilter: val } ) }
 					/>
 					<RangeControl
 						__next40pxDefaultSize
-						label={ __( 'Columns', 'woo-taxonomy-blocks' ) }
+						label={ __( 'Columns', 'taxonomy-showcase-woocommerce' ) }
 						value={ columns }
 						min={ 1 }
 						max={ 6 }
@@ -164,7 +114,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 					<SelectControl
 						__next40pxDefaultSize
-						label={ __( 'Aspect ratio', 'woo-taxonomy-blocks' ) }
+						label={ __( 'Aspect ratio', 'taxonomy-showcase-woocommerce' ) }
 						value={ aspectRatio }
 						options={ [
 							{ value: '1/1',  label: '1:1' },
@@ -176,114 +126,134 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 					<SelectControl
 						__next40pxDefaultSize
-						label={ __( 'Image size', 'woo-taxonomy-blocks' ) }
+						label={ __( 'Image fit', 'taxonomy-showcase-woocommerce' ) }
+						help={ __( 'Fit shows the whole image, which suits logos.', 'taxonomy-showcase-woocommerce' ) }
+						value={ imageFit }
+						options={ [
+							{ value: 'cover', label: __( 'Fill the card', 'taxonomy-showcase-woocommerce' ) },
+							{ value: 'contain', label: __( 'Fit the whole image', 'taxonomy-showcase-woocommerce' ) },
+						] }
+						onChange={ ( val ) => setAttributes( { imageFit: val } ) }
+					/>
+					<SelectControl
+						__next40pxDefaultSize
+						label={ __( 'Image size', 'taxonomy-showcase-woocommerce' ) }
 						value={ imageSize }
 						options={ [
-							{ value: 'thumbnail', label: __( 'Thumbnail', 'woo-taxonomy-blocks' ) },
-							{ value: 'medium',    label: __( 'Medium', 'woo-taxonomy-blocks' ) },
-							{ value: 'large',     label: __( 'Large', 'woo-taxonomy-blocks' ) },
-							{ value: 'full',      label: __( 'Full', 'woo-taxonomy-blocks' ) },
+							{ value: 'thumbnail', label: __( 'Thumbnail', 'taxonomy-showcase-woocommerce' ) },
+							{ value: 'medium',    label: __( 'Medium', 'taxonomy-showcase-woocommerce' ) },
+							{ value: 'large',     label: __( 'Large', 'taxonomy-showcase-woocommerce' ) },
+							{ value: 'full',      label: __( 'Full', 'taxonomy-showcase-woocommerce' ) },
 						] }
 						onChange={ ( val ) => setAttributes( { imageSize: val } ) }
 					/>
 				</PanelBody>
 
 				{ /* ── Card ── */ }
-				<PanelBody title={ __( 'Card', 'woo-taxonomy-blocks' ) } initialOpen={ false }>
+				<PanelBody title={ __( 'Card', 'taxonomy-showcase-woocommerce' ) } initialOpen={ false }>
+					<SelectControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						label={ __( 'Card style', 'taxonomy-showcase-woocommerce' ) }
+						value={ cardStyle }
+						options={ [
+							{ value: 'card', label: __( 'Card', 'taxonomy-showcase-woocommerce' ) },
+							{ value: 'plain', label: __( 'Plain: no frame, shadow or background', 'taxonomy-showcase-woocommerce' ) },
+						] }
+						onChange={ ( val ) => setAttributes( { cardStyle: val } ) }
+					/>
+					<SelectControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						label={ __( 'Title position', 'taxonomy-showcase-woocommerce' ) }
+						value={ titlePosition }
+						options={ [
+							{ value: 'below', label: __( 'Below the image', 'taxonomy-showcase-woocommerce' ) },
+							{ value: 'above', label: __( 'Above the image', 'taxonomy-showcase-woocommerce' ) },
+							{ value: 'overlay', label: __( 'Over the image', 'taxonomy-showcase-woocommerce' ) },
+						] }
+						onChange={ ( val ) => setAttributes( { titlePosition: val } ) }
+					/>
+					<SelectControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						label={ __( 'Text alignment', 'taxonomy-showcase-woocommerce' ) }
+						value={ textAlign }
+						options={ [
+							{ value: 'left', label: __( 'Left', 'taxonomy-showcase-woocommerce' ) },
+							{ value: 'center', label: __( 'Center', 'taxonomy-showcase-woocommerce' ) },
+							{ value: 'right', label: __( 'Right', 'taxonomy-showcase-woocommerce' ) },
+						] }
+						onChange={ ( val ) => setAttributes( { textAlign: val } ) }
+					/>
 					<ToggleControl
-						label={ __( 'Show product count', 'woo-taxonomy-blocks' ) }
+						label={ __( 'Show image', 'taxonomy-showcase-woocommerce' ) }
+						checked={ showImage }
+						onChange={ ( val ) => setAttributes( { showImage: val } ) }
+					/>
+					<ToggleControl
+						label={ __( 'Show name', 'taxonomy-showcase-woocommerce' ) }
+						help={ __( 'Turn off the name, count and description to show only the images.', 'taxonomy-showcase-woocommerce' ) }
+						checked={ showName }
+						onChange={ ( val ) => setAttributes( { showName: val } ) }
+					/>
+					<ToggleControl
+						label={ __( 'Show product count', 'taxonomy-showcase-woocommerce' ) }
 						checked={ showCount }
 						onChange={ ( val ) => setAttributes( { showCount: val } ) }
 					/>
 					<ToggleControl
-						label={ __( 'Show description', 'woo-taxonomy-blocks' ) }
+						label={ __( 'Show description', 'taxonomy-showcase-woocommerce' ) }
 						checked={ showDescription }
 						onChange={ ( val ) => setAttributes( { showDescription: val } ) }
 					/>
 				</PanelBody>
 
 				{ /* ── Style ── */ }
-				<PanelBody title={ __( 'Style', 'woo-taxonomy-blocks' ) } initialOpen={ false }>
+				<PanelBody title={ __( 'Style', 'taxonomy-showcase-woocommerce' ) } initialOpen={ false }>
 					<RangeControl
 						__next40pxDefaultSize
-						label={ __( 'Border radius (px)', 'woo-taxonomy-blocks' ) }
+						label={ __( 'Border radius (px)', 'taxonomy-showcase-woocommerce' ) }
 						value={ cardBorderRadius }
 						min={ 0 }
 						max={ 32 }
 						onChange={ ( val ) => setAttributes( { cardBorderRadius: val } ) }
 					/>
 					<ToggleControl
-						label={ __( 'Card shadow', 'woo-taxonomy-blocks' ) }
+						label={ __( 'Card shadow', 'taxonomy-showcase-woocommerce' ) }
+						disabled={ cardStyle === 'plain' }
 						checked={ cardShadow }
 						onChange={ ( val ) => setAttributes( { cardShadow: val } ) }
 					/>
 					<SelectControl
 						__next40pxDefaultSize
-						label={ __( 'Hover effect', 'woo-taxonomy-blocks' ) }
+						label={ __( 'Hover effect', 'taxonomy-showcase-woocommerce' ) }
+						help={ __( 'None turns off every change on hover.', 'taxonomy-showcase-woocommerce' ) }
 						value={ hoverEffect }
 						options={ [
-							{ value: 'none', label: __( 'None', 'woo-taxonomy-blocks' ) },
-							{ value: 'lift', label: __( 'Lift', 'woo-taxonomy-blocks' ) },
-							{ value: 'zoom', label: __( 'Zoom image', 'woo-taxonomy-blocks' ) },
-							{ value: 'glow', label: __( 'Glow', 'woo-taxonomy-blocks' ) },
+							{ value: 'none', label: __( 'None', 'taxonomy-showcase-woocommerce' ) },
+							{ value: 'lift', label: __( 'Lift', 'taxonomy-showcase-woocommerce' ) },
+							{ value: 'zoom', label: __( 'Zoom image', 'taxonomy-showcase-woocommerce' ) },
+							{ value: 'glow', label: __( 'Glow', 'taxonomy-showcase-woocommerce' ) },
 						] }
 						onChange={ ( val ) => setAttributes( { hoverEffect: val } ) }
 					/>
 				</PanelBody>
 
 				{ /* ── Placeholder ── */ }
-				<PanelBody title={ __( 'Placeholder', 'woo-taxonomy-blocks' ) } initialOpen={ false }>
-					<MediaUploadCheck>
-						<MediaUpload
-							onSelect={ ( media ) => setAttributes( { placeholderImageId: media.id } ) }
-							allowedTypes={ [ 'image' ] }
-							value={ placeholderImageId }
-							render={ ( { open } ) => (
-								<>
-									{ placeholderImageUrl && (
-										<img
-											src={ placeholderImageUrl }
-											alt=""
-											style={ {
-												width: '100%',
-												marginBottom: '8px',
-												borderRadius: '4px',
-												display: 'block',
-											} }
-										/>
-									) }
-									<Button
-										variant="secondary"
-										onClick={ open }
-										style={ { width: '100%', justifyContent: 'center', marginBottom: '4px' } }
-									>
-										{ placeholderImageId
-											? __( 'Change placeholder image', 'woo-taxonomy-blocks' )
-											: __( 'Upload placeholder image', 'woo-taxonomy-blocks' ) }
-									</Button>
-									{ placeholderImageId && (
-										<Button
-											variant="link"
-											isDestructive
-											onClick={ () => setAttributes( { placeholderImageId: 0 } ) }
-										>
-											{ __( 'Remove', 'woo-taxonomy-blocks' ) }
-										</Button>
-									) }
-								</>
-							) }
-						/>
-					</MediaUploadCheck>
-				</PanelBody>
+				<PlaceholderImagePanel
+					value={ placeholderImageId }
+					onChange={ ( id ) => setAttributes( { placeholderImageId: id } ) }
+				/>
 
 				<PanelColorSettings
-					title={ __( 'Placeholder color', 'woo-taxonomy-blocks' ) }
+					title={ __( 'Placeholder color', 'taxonomy-showcase-woocommerce' ) }
 					initialOpen={ false }
 					colorSettings={ [
 						{
 							value:    placeholderColor,
 							onChange: ( val ) => setAttributes( { placeholderColor: val ?? '#f0f0f0' } ),
-							label:    __( 'Background color', 'woo-taxonomy-blocks' ),
+							label:    __( 'Background color', 'taxonomy-showcase-woocommerce' ),
 						},
 					] }
 				/>
@@ -292,11 +262,7 @@ export default function Edit( { attributes, setAttributes } ) {
 			<ServerSideRender
 				block="woo-taxonomy-blocks/taxonomy-grid"
 				attributes={ attributes }
-				EmptyResponsePlaceholder={ () => (
-					<p style={ { padding: '2rem', textAlign: 'center', color: '#666', border: '1px dashed #ccc' } }>
-						{ __( 'No terms found. Select a taxonomy or adjust your settings.', 'woo-taxonomy-blocks' ) }
-					</p>
-				) }
+				EmptyResponsePlaceholder={ EmptyPlaceholder }
 			/>
 		</div>
 	);

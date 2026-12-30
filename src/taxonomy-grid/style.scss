@@ -1,4 +1,6 @@
-.wp-block-woo-taxonomy-blocks-taxonomy-grid {
+// The rendered element, not the block wrapper: in the editor the wrapper
+// holds the server render, and styling it too nested one grid in another.
+.wtb-taxonomy-grid {
 	--wtb-columns: 3;
 	--wtb-aspect-ratio: 4/3;
 	--wtb-border-radius: 8px;
@@ -91,13 +93,77 @@
 		outline-offset: 2px;
 	}
 
-	// Responsive
+	// Plain: no frame, shadow or background; the title sits under the image.
+	&.wtb-style-plain .wtb-card {
+		border-radius: 0;
+		overflow: visible;
+		box-shadow: none;
+
+		.wtb-card__image-wrap {
+			border-radius: var(--wtb-border-radius);
+		}
+
+		.wtb-card__body {
+			padding: 0.625rem 0 0;
+		}
+	}
+
+	&.wtb-style-plain.wtb-title-above .wtb-card__body {
+		padding: 0 0 0.625rem;
+	}
+
+	// Title over the image, on a gradient at the bottom.
+	&.wtb-title-overlay .wtb-card {
+		position: relative;
+
+		.wtb-card__body {
+			position: absolute;
+			inset: auto 0 0;
+			padding: 2.5rem 1rem 1rem;
+			color: #fff;
+			background: linear-gradient(to top, rgb(0 0 0 / 70%), transparent);
+			pointer-events: none;
+		}
+
+		.wtb-card__count,
+		.wtb-card__description {
+			color: rgb(255 255 255 / 85%);
+		}
+	}
+
+	&.wtb-align-center .wtb-card__body {
+		text-align: center;
+	}
+
+	&.wtb-align-right .wtb-card__body {
+		text-align: right;
+	}
+
+	// No hover effect: nothing moves, grows or changes.
+	&.wtb-hover-none .wtb-card,
+	&.wtb-hover-none .wtb-card img {
+		transition: none;
+	}
+
+	&.wtb-hover-none.wtb-has-shadow .wtb-card:hover {
+		box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+	}
+
+	// Image fit: the whole image, for logos.
+	&.wtb-fit-contain .wtb-card__image-wrap img {
+		object-fit: contain;
+		padding: 0.75rem;
+		box-sizing: border-box;
+	}
+
+	// Responsive. --wtb-columns is set inline on the block, so the media
+	// queries cap the column count instead of setting the variable.
 	@media (max-width: 782px) {
-		--wtb-columns: 2;
+		grid-template-columns: repeat(min(var(--wtb-columns), 2), 1fr);
 	}
 
 	@media (max-width: 480px) {
-		--wtb-columns: 1;
+		grid-template-columns: 1fr;
 	}
 }
 
@@ -206,7 +272,7 @@
 		margin-bottom: 2.5rem;
 
 		@media (max-width: 782px) {
-			grid-template-columns: repeat(2, 1fr);
+			grid-template-columns: repeat(min(var(--wtb-columns), 2), 1fr);
 		}
 
 		@media (max-width: 480px) {
