@@ -28,8 +28,16 @@ const TSWC_RANDOM_POOL = 100;
  */
 function tswc_register_blocks(): void {
 	foreach ( array( 'taxonomy-grid', 'taxonomy-showcase' ) as $block ) {
-		if ( file_exists( TSWC_DIR . 'build/' . $block . '/block.json' ) ) {
-			register_block_type( TSWC_DIR . 'build/' . $block );
+		if ( ! file_exists( TSWC_DIR . 'build/' . $block . '/block.json' ) ) {
+			continue;
+		}
+		$type = register_block_type( TSWC_DIR . 'build/' . $block );
+		// block.json looks for the editor translations only in wp-content/languages;
+		// the plugin ships its own in languages/.
+		if ( $type instanceof WP_Block_Type ) {
+			foreach ( $type->editor_script_handles as $handle ) {
+				wp_set_script_translations( $handle, 'taxonomy-showcase-woocommerce', TSWC_DIR . 'languages' );
+			}
 		}
 	}
 }
@@ -536,7 +544,11 @@ function tswc_render_taxonomy_showcase( array $attributes ): string {
 	$show_count        = (bool) ( $attributes['showCount'] ?? true );
 	$show_description  = (bool) ( $attributes['showDescription'] ?? true );
 	$show_button       = (bool) ( $attributes['showButton'] ?? true );
-	$button_text       = $show_button ? (string) ( $attributes['buttonText'] ?? __( 'Shop Now', 'taxonomy-showcase-woocommerce' ) ) : '';
+	$button_text       = $show_button ? (string) ( $attributes['buttonText'] ?? 'Shop Now' ) : '';
+	// The block.json default is English: translate it while it is unchanged.
+	if ( 'Shop Now' === $button_text ) {
+		$button_text = __( 'Shop Now', 'taxonomy-showcase-woocommerce' );
+	}
 	$button_style      = tswc_sanitize_choice( $attributes['buttonStyle'] ?? null, array( 'outline', 'filled', 'text' ), 'outline' );
 	$show_products     = (bool) ( $attributes['showProducts'] ?? false );
 	$products_per_term = max( 1, (int) ( $attributes['productsPerTerm'] ?? 4 ) );

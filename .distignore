@@ -7,6 +7,7 @@
 node_modules
 /vendor
 /src
+/bin
 /tests
 /composer.json
 /composer.lock

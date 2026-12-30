@@ -94,16 +94,53 @@ class BlocksTest extends TestCase {
 		$this->assertSame( $letter, tswc_term_letter( $name ) );
 	}
 
-	public function test_register_blocks_registers_both_built_blocks(): void {
+	public function test_register_blocks_registers_both_built_blocks_with_their_translations(): void {
 		$built = is_file( TSWC_DIR . 'build/taxonomy-grid/block.json' ) && is_file( TSWC_DIR . 'build/taxonomy-showcase/block.json' );
 		if ( ! $built ) {
 			Functions\expect( 'register_block_type' )->never();
+			Functions\expect( 'wp_set_script_translations' )->never();
 		} else {
-			Functions\expect( 'register_block_type' )->twice()->with( \Mockery::pattern( '#build/taxonomy-(grid|showcase)$#' ) );
+			Functions\expect( 'register_block_type' )
+				->twice()
+				->with( \Mockery::pattern( '#build/taxonomy-(grid|showcase)$#' ) )
+				->andReturnUsing(
+					static function ( $path ) {
+						$type                        = new WP_Block_Type();
+						$type->editor_script_handles = array( basename( $path ) . '-editor-script' );
+						return $type;
+					}
+				);
+			Functions\expect( 'wp_set_script_translations' )->once()->with( 'taxonomy-grid-editor-script', 'taxonomy-showcase-woocommerce', TSWC_DIR . 'languages' );
+			Functions\expect( 'wp_set_script_translations' )->once()->with( 'taxonomy-showcase-editor-script', 'taxonomy-showcase-woocommerce', TSWC_DIR . 'languages' );
 		}
 
 		tswc_register_blocks();
 		$this->addToAssertionCount( 1 );
+	}
+
+	public function test_bulgarian_translation_is_complete_and_built(): void {
+		$dir = TSWC_DIR . 'languages/';
+		$po  = (string) file_get_contents( $dir . 'taxonomy-showcase-woocommerce-bg_BG.po' );
+		$pot = (string) file_get_contents( $dir . 'taxonomy-showcase-woocommerce.pot' );
+
+		// Every string of the template is in the .po, and none is left empty.
+		$this->assertSame( substr_count( $pot, "\nmsgid " ), substr_count( $po, "\nmsgid " ) );
+		$this->assertDoesNotMatchRegularExpression( '/^msgstr(\[\d\])? ""\n\n/m', substr( $po, strpos( $po, "\n\n" ) + 2 ) . "\n" );
+		$this->assertFileExists( $dir . 'taxonomy-showcase-woocommerce-bg_BG.mo' );
+
+		$l10n = require $dir . 'taxonomy-showcase-woocommerce-bg_BG.l10n.php';
+		$this->assertSame( 'taxonomy-showcase-woocommerce', $l10n['domain'] );
+		$this->assertSame( 'Брой продукти', $l10n['messages']['Product count'] );
+		$this->assertSame( "%d продукт\0%d продукта", $l10n['messages']['%d product'] );
+		$this->assertSame( 'Решетка с таксономии', $l10n['messages']["block title\4Taxonomy Grid"] );
+
+		// One JSON per editor script, named the way load_script_textdomain() looks for it.
+		foreach ( array( 'taxonomy-grid', 'taxonomy-showcase' ) as $block ) {
+			$file = $dir . 'taxonomy-showcase-woocommerce-bg_BG-' . md5( 'build/' . $block . '/index.js' ) . '.json';
+			$this->assertFileExists( $file );
+			$json = json_decode( (string) file_get_contents( $file ), true );
+			$this->assertSame( array( 'Показвай всички термини' ), $json['locale_data']['messages']['Show all terms'] );
+		}
 	}
 
 	public function test_missing_build_notice_is_for_administrators_only(): void {

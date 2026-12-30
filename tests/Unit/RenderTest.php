@@ -648,4 +648,11 @@ class RenderTest extends TestCase {
 
 		$this->assertSame( 3, substr_count( $html, 'class="wtb-showcase-item"' ) );
 	}
+
+	public function test_showcase_translates_the_default_button_text_only(): void {
+		Functions\when( '__' )->alias( static fn( $text ) => 'Shop Now' === $text ? 'Към магазина' : $text );
+
+		$this->assertStringContainsString( '>Към магазина</span>', tswc_render_taxonomy_showcase( array( 'buttonText' => 'Shop Now' ) ) );
+		$this->assertStringContainsString( '>Купи сега</span>', tswc_render_taxonomy_showcase( array( 'buttonText' => 'Купи сега' ) ) );
+	}
 }

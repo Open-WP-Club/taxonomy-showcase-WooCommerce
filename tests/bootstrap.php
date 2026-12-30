@@ -34,6 +34,11 @@ class WP_Error {
 	}
 }
 
+class WP_Block_Type {
+	/** @var string[] */
+	public array $editor_script_handles = array();
+}
+
 class WP_Post {
 	public int $ID = 0;
 }

@@ -1,5 +1,7 @@
 # Taxonomy Showcase for WooCommerce
 
+**English** · [Български](README.bg.md)
+
 Two blocks for the block editor that show WooCommerce taxonomy terms (categories, tags, brands, attributes) as a responsive card grid or as hero-style showcase panels.
 
 ## Blocks
@@ -23,7 +25,7 @@ Both blocks come with variations for categories, tags and brands.
 | Picked order | The terms picked in **Show only these terms**, in the order shown there. Use the arrows to move them. |
 | Random | A different selection and order on each page load. |
 
-**Show only these terms** limits a block to the terms you pick, whatever the order. **Exclude term IDs** leaves terms out.
+**Number of terms** goes up to 100; turn on **Show all terms** to show every term with no limit. **Show only these terms** limits a block to the terms you pick (all of them are shown), whatever the order. **Exclude term IDs** leaves terms out.
 
 ## Show and hide
 
@@ -57,6 +59,10 @@ Fallback chain:
 ```
 WooCommerce thumbnail_id → the plugin's wtb_image_id → first product's featured image → block placeholder image → placeholder color
 ```
+
+## Translations
+
+Bulgarian is included, in the editor and on the site. `languages/` has the `.pot` template for other languages; see [CONTRIBUTING.md](CONTRIBUTING.md#translations).
 
 ## Settings
 

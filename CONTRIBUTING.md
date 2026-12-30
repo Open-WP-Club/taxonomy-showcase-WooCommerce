@@ -46,7 +46,8 @@ includes/admin.php                 translations, setting, Plugins screen links
 src/<block>/                       block.json, editor (edit.js), styles, render.php
 src/shared/                        editor controls and helpers both blocks use
 assets/                            admin script and styles of the Image field
-languages/                         the .pot and translations
+languages/                         the .pot and translations (Bulgarian)
+bin/make-translations.py           rebuilds the translation files
 tests/Unit/                        PHPUnit tests (Brain Monkey)
 tests/js/                          node --test tests (jsdom)
 ```
@@ -64,19 +65,16 @@ One test fails when `build/` is older than `src/`: run `pnpm run build`.
 
 ## Translations
 
-The text domain is `taxonomy-showcase-woocommerce`. Regenerate the template after changing strings:
+The text domain is `taxonomy-showcase-woocommerce`. After changing strings, build the blocks and run
 
 ```bash
-wp i18n make-pot . languages/taxonomy-showcase-woocommerce.pot --exclude=build,node_modules,vendor,tests
+pnpm run build
+python3 bin/make-translations.py
 ```
 
-Translate it into `languages/taxonomy-showcase-woocommerce-<locale>.po`, then build the `.mo`, `.l10n.php` and the JSON files the editor scripts use:
+It regenerates `languages/taxonomy-showcase-woocommerce.pot`, updates every `.po` from it, and builds the `.mo`, the `.l10n.php` and the JSON files the editor scripts load. Translate the new empty strings in the `.po` files, then run it again. It needs GNU gettext; with WP-CLI, `wp i18n make-pot`, `make-mo`, `make-php` and `make-json` do the same.
 
-```bash
-wp i18n make-mo languages
-wp i18n make-php languages
-wp i18n make-json languages --no-purge
-```
+A new language: copy the `.pot` to `languages/taxonomy-showcase-woocommerce-<locale>.po`, fill in its header and translations, and run the script.
 
 ## Quality checks
 
