@@ -30,6 +30,9 @@ export default function Edit( { attributes, setAttributes } ) {
 		showName,
 		showImage,
 		imageFit,
+		titlePosition,
+		cardStyle,
+		textAlign,
 	} = attributes;
 
 	return (
@@ -148,6 +151,41 @@ export default function Edit( { attributes, setAttributes } ) {
 
 				{ /* ── Card ── */ }
 				<PanelBody title={ __( 'Card', 'taxonomy-showcase-woocommerce' ) } initialOpen={ false }>
+					<SelectControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						label={ __( 'Card style', 'taxonomy-showcase-woocommerce' ) }
+						value={ cardStyle }
+						options={ [
+							{ value: 'card', label: __( 'Card', 'taxonomy-showcase-woocommerce' ) },
+							{ value: 'plain', label: __( 'Plain: no frame, shadow or background', 'taxonomy-showcase-woocommerce' ) },
+						] }
+						onChange={ ( val ) => setAttributes( { cardStyle: val } ) }
+					/>
+					<SelectControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						label={ __( 'Title position', 'taxonomy-showcase-woocommerce' ) }
+						value={ titlePosition }
+						options={ [
+							{ value: 'below', label: __( 'Below the image', 'taxonomy-showcase-woocommerce' ) },
+							{ value: 'above', label: __( 'Above the image', 'taxonomy-showcase-woocommerce' ) },
+							{ value: 'overlay', label: __( 'Over the image', 'taxonomy-showcase-woocommerce' ) },
+						] }
+						onChange={ ( val ) => setAttributes( { titlePosition: val } ) }
+					/>
+					<SelectControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						label={ __( 'Text alignment', 'taxonomy-showcase-woocommerce' ) }
+						value={ textAlign }
+						options={ [
+							{ value: 'left', label: __( 'Left', 'taxonomy-showcase-woocommerce' ) },
+							{ value: 'center', label: __( 'Center', 'taxonomy-showcase-woocommerce' ) },
+							{ value: 'right', label: __( 'Right', 'taxonomy-showcase-woocommerce' ) },
+						] }
+						onChange={ ( val ) => setAttributes( { textAlign: val } ) }
+					/>
 					<ToggleControl
 						label={ __( 'Show image', 'taxonomy-showcase-woocommerce' ) }
 						checked={ showImage }
@@ -183,12 +221,14 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 					<ToggleControl
 						label={ __( 'Card shadow', 'taxonomy-showcase-woocommerce' ) }
+						disabled={ cardStyle === 'plain' }
 						checked={ cardShadow }
 						onChange={ ( val ) => setAttributes( { cardShadow: val } ) }
 					/>
 					<SelectControl
 						__next40pxDefaultSize
 						label={ __( 'Hover effect', 'taxonomy-showcase-woocommerce' ) }
+						help={ __( 'None turns off every change on hover.', 'taxonomy-showcase-woocommerce' ) }
 						value={ hoverEffect }
 						options={ [
 							{ value: 'none', label: __( 'None', 'taxonomy-showcase-woocommerce' ) },

@@ -25,43 +25,55 @@ msgstr ""
 msgid "When unticked, deleting the plugin from the Plugins screen also removes its settings and data."
 msgstr ""
 
-#: includes/admin.php:66
+#: includes/admin.php:51
+msgid "Cache"
+msgstr ""
+
+#: includes/admin.php:52
+msgid "Cache the HTML of the blocks"
+msgstr ""
+
+#: includes/admin.php:53
+msgid "Faster pages. The cache is renewed by itself when products, categories, tags or their images change. Blocks in random order are never cached."
+msgstr ""
+
+#: includes/admin.php:74
 msgid "Settings"
 msgstr ""
 
-#: includes/admin.php:84
+#: includes/admin.php:92
 msgid "Documentation"
 msgstr ""
 
-#: includes/admin.php:85
+#: includes/admin.php:93
 msgid "Report issues"
 msgstr ""
 
-#: includes/blocks.php:47
+#: includes/blocks.php:61
 msgid "Taxonomy Showcase for WooCommerce: the blocks are not built. Install the plugin from its release zip, or run \"pnpm install && pnpm run build\" in the plugin folder."
 msgstr ""
 
 #. translators: %d: number of products in the term
-#: includes/blocks.php:186
+#: includes/blocks.php:200
 #, php-format
 msgid "%d product"
 msgid_plural "%d products"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/blocks.php:401
+#: includes/blocks.php:443
 msgid "Search…"
 msgstr ""
 
-#: includes/blocks.php:402
+#: includes/blocks.php:444
 msgid "Filter terms"
 msgstr ""
 
-#: includes/blocks.php:436
+#: includes/blocks.php:478
 msgid "Browse by letter"
 msgstr ""
 
-#: includes/blocks.php:539
+#: includes/blocks.php:593
 msgid "Shop Now"
 msgstr ""
 
@@ -220,159 +232,203 @@ msgctxt "block keyword"
 msgid "woocommerce"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:39 src/taxonomy-showcase/edit.js:39
+#: src/taxonomy-grid/edit.js:42 src/taxonomy-showcase/edit.js:40
 msgid "Content"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:55 src/taxonomy-showcase/edit.js:55
+#: src/taxonomy-grid/edit.js:58 src/taxonomy-showcase/edit.js:56
 msgid "Order by"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:62 src/taxonomy-showcase/edit.js:62
+#: src/taxonomy-grid/edit.js:65 src/taxonomy-showcase/edit.js:63
 msgid "Order"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:65 src/taxonomy-showcase/edit.js:66
+#: src/taxonomy-grid/edit.js:68 src/taxonomy-showcase/edit.js:67
 msgid "Ascending"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:66 src/taxonomy-showcase/edit.js:65
+#: src/taxonomy-grid/edit.js:69 src/taxonomy-showcase/edit.js:66
 msgid "Descending"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:71 src/taxonomy-showcase/edit.js:71
+#: src/taxonomy-grid/edit.js:74 src/taxonomy-showcase/edit.js:72
 msgid "Hide empty terms"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:82 src/taxonomy-showcase/edit.js:98
+#: src/taxonomy-grid/edit.js:85 src/taxonomy-showcase/edit.js:99
 msgid "Layout"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:84
+#: src/taxonomy-grid/edit.js:87
 msgid "Live search"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:85
+#: src/taxonomy-grid/edit.js:88
 msgid "Show a search input that filters terms as you type."
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:92
+#: src/taxonomy-grid/edit.js:95
 msgid "Search placeholder text"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:99
+#: src/taxonomy-grid/edit.js:102
 msgid "Alphabet index"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:100
+#: src/taxonomy-grid/edit.js:103
 msgid "Group terms A–Z with a sticky navigation. Works best with Order by: Name."
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:106
+#: src/taxonomy-grid/edit.js:109
 msgid "Columns"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:114
+#: src/taxonomy-grid/edit.js:117
 msgid "Aspect ratio"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:126
+#: src/taxonomy-grid/edit.js:129
 msgid "Image fit"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:127
+#: src/taxonomy-grid/edit.js:130
 msgid "Fit shows the whole image, which suits logos."
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:130
+#: src/taxonomy-grid/edit.js:133
 msgid "Fill the card"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:131
+#: src/taxonomy-grid/edit.js:134
 msgid "Fit the whole image"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:137 src/taxonomy-showcase/edit.js:118
+#: src/taxonomy-grid/edit.js:140 src/taxonomy-showcase/edit.js:131
 msgid "Image size"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:140
+#: src/taxonomy-grid/edit.js:143
 msgid "Thumbnail"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:141 src/taxonomy-showcase/edit.js:121
+#: src/taxonomy-grid/edit.js:144 src/taxonomy-showcase/edit.js:134
 msgid "Medium"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:142 src/taxonomy-showcase/edit.js:122
+#: src/taxonomy-grid/edit.js:145 src/taxonomy-showcase/edit.js:135
 msgid "Large"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:143 src/taxonomy-showcase/edit.js:123
+#: src/taxonomy-grid/edit.js:146 src/taxonomy-showcase/edit.js:136
 msgid "Full"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:150
+#: src/taxonomy-grid/edit.js:153 src/taxonomy-grid/edit.js:160
 msgid "Card"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:152
-msgid "Show image"
+#: src/taxonomy-grid/edit.js:157
+msgid "Card style"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:157 src/taxonomy-showcase/edit.js:80
-msgid "Show name"
+#: src/taxonomy-grid/edit.js:161
+msgid "Plain: no frame, shadow or background"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:158
-msgid "Turn off the name, count and description to show only the images."
+#: src/taxonomy-grid/edit.js:168
+msgid "Title position"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:163 src/taxonomy-showcase/edit.js:86
-msgid "Show product count"
+#: src/taxonomy-grid/edit.js:171
+msgid "Below the image"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:168 src/taxonomy-showcase/edit.js:91
-msgid "Show description"
+#: src/taxonomy-grid/edit.js:172
+msgid "Above the image"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:175
-msgid "Style"
+#: src/taxonomy-grid/edit.js:173
+msgid "Over the image"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:178 src/taxonomy-showcase/edit.js:110
-msgid "Border radius (px)"
+#: src/taxonomy-grid/edit.js:180
+msgid "Text alignment"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:183
+msgid "Left"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:184
+msgid "Center"
 msgstr ""
 
 #: src/taxonomy-grid/edit.js:185
-msgid "Card shadow"
+msgid "Right"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:191
-msgid "Hover effect"
+#: src/taxonomy-grid/edit.js:190
+msgid "Show image"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:194
-msgid "None"
-msgstr ""
-
-#: src/taxonomy-grid/edit.js:195
-msgid "Lift"
+#: src/taxonomy-grid/edit.js:195 src/taxonomy-showcase/edit.js:81
+msgid "Show name"
 msgstr ""
 
 #: src/taxonomy-grid/edit.js:196
+msgid "Turn off the name, count and description to show only the images."
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:201 src/taxonomy-showcase/edit.js:87
+msgid "Show product count"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:206 src/taxonomy-showcase/edit.js:92
+msgid "Show description"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:213
+msgid "Style"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:216 src/taxonomy-showcase/edit.js:123
+msgid "Border radius (px)"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:223
+msgid "Card shadow"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:230 src/taxonomy-showcase/edit.js:103
+msgid "Hover effect"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:231 src/taxonomy-showcase/edit.js:104
+msgid "None turns off every change on hover."
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:234 src/taxonomy-showcase/edit.js:108
+msgid "None"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:235
+msgid "Lift"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:236 src/taxonomy-showcase/edit.js:107
 msgid "Zoom image"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:197
+#: src/taxonomy-grid/edit.js:237
 msgid "Glow"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:210 src/taxonomy-showcase/edit.js:210
+#: src/taxonomy-grid/edit.js:250 src/taxonomy-showcase/edit.js:223
 msgid "Placeholder color"
 msgstr ""
 
-#: src/taxonomy-grid/edit.js:216 src/taxonomy-showcase/edit.js:216
+#: src/taxonomy-grid/edit.js:256 src/taxonomy-showcase/edit.js:229
 msgid "Background color"
 msgstr ""
 
@@ -425,71 +481,71 @@ msgctxt "block keyword"
 msgid "showcase"
 msgstr ""
 
-#: src/taxonomy-showcase/edit.js:81
+#: src/taxonomy-showcase/edit.js:82
 msgid "Turn off the name, count, description and button, and set the overlay opacity to 0, to show only the images."
 msgstr ""
 
-#: src/taxonomy-showcase/edit.js:101
+#: src/taxonomy-showcase/edit.js:114
 msgid "Minimum height (px)"
 msgstr ""
 
-#: src/taxonomy-showcase/edit.js:131
+#: src/taxonomy-showcase/edit.js:144
 msgid "Overlay"
 msgstr ""
 
-#: src/taxonomy-showcase/edit.js:137
+#: src/taxonomy-showcase/edit.js:150
 msgid "Overlay color"
 msgstr ""
 
-#: src/taxonomy-showcase/edit.js:142
+#: src/taxonomy-showcase/edit.js:155
 msgid "Text color"
 msgstr ""
 
-#: src/taxonomy-showcase/edit.js:148
+#: src/taxonomy-showcase/edit.js:161
 msgid "Overlay opacity (%)"
 msgstr ""
 
-#: src/taxonomy-showcase/edit.js:157
+#: src/taxonomy-showcase/edit.js:170
 msgid "Button"
 msgstr ""
 
-#: src/taxonomy-showcase/edit.js:159
+#: src/taxonomy-showcase/edit.js:172
 msgid "Show button"
 msgstr ""
 
-#: src/taxonomy-showcase/edit.js:165
+#: src/taxonomy-showcase/edit.js:178
 msgid "Button text"
 msgstr ""
 
-#: src/taxonomy-showcase/edit.js:172
+#: src/taxonomy-showcase/edit.js:185
 msgid "Button style"
 msgstr ""
 
-#: src/taxonomy-showcase/edit.js:175
+#: src/taxonomy-showcase/edit.js:188
 msgid "Outline"
 msgstr ""
 
-#: src/taxonomy-showcase/edit.js:176
+#: src/taxonomy-showcase/edit.js:189
 msgid "Filled"
 msgstr ""
 
-#: src/taxonomy-showcase/edit.js:177
+#: src/taxonomy-showcase/edit.js:190
 msgid "Text only"
 msgstr ""
 
-#: src/taxonomy-showcase/edit.js:184
+#: src/taxonomy-showcase/edit.js:197
 msgid "Featured products"
 msgstr ""
 
-#: src/taxonomy-showcase/edit.js:186
+#: src/taxonomy-showcase/edit.js:199
 msgid "Show featured products"
 msgstr ""
 
-#: src/taxonomy-showcase/edit.js:187
+#: src/taxonomy-showcase/edit.js:200
 msgid "Displays a product strip below each term panel."
 msgstr ""
 
-#: src/taxonomy-showcase/edit.js:194
+#: src/taxonomy-showcase/edit.js:207
 msgid "Products per term"
 msgstr ""
 

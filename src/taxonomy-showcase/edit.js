@@ -30,6 +30,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		termIds,
 		showName,
 		showButton,
+		hoverEffect,
 	} = attributes;
 
 	return (
@@ -96,6 +97,18 @@ export default function Edit( { attributes, setAttributes } ) {
 
 				{ /* ── Layout ── */ }
 				<PanelBody title={ __( 'Layout', 'taxonomy-showcase-woocommerce' ) } initialOpen={ false }>
+					<SelectControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						label={ __( 'Hover effect', 'taxonomy-showcase-woocommerce' ) }
+						help={ __( 'None turns off every change on hover.', 'taxonomy-showcase-woocommerce' ) }
+						value={ hoverEffect }
+						options={ [
+							{ value: 'zoom', label: __( 'Zoom image', 'taxonomy-showcase-woocommerce' ) },
+							{ value: 'none', label: __( 'None', 'taxonomy-showcase-woocommerce' ) },
+						] }
+						onChange={ ( val ) => setAttributes( { hoverEffect: val } ) }
+					/>
 					<RangeControl
 						__next40pxDefaultSize
 						label={ __( 'Minimum height (px)', 'taxonomy-showcase-woocommerce' ) }

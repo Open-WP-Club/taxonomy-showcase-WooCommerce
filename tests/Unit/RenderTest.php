@@ -501,6 +501,81 @@ class RenderTest extends TestCase {
 		$this->assertStringNotContainsString( 'wtb-fit-', $this->wrapper['class'] );
 	}
 
+	public function test_grid_title_is_below_the_image_by_default(): void {
+		$html = tswc_render_taxonomy_grid( array() );
+
+		$this->assertLessThan( strpos( $html, 'wtb-card__body' ), strpos( $html, 'wtb-card__image-wrap' ) );
+		$this->assertStringNotContainsString( 'wtb-title-', $this->wrapper['class'] );
+	}
+
+	public function test_grid_title_can_go_above_the_image(): void {
+		$html = tswc_render_taxonomy_grid( array( 'titlePosition' => 'above' ) );
+
+		$this->assertLessThan( strpos( $html, 'wtb-card__image-wrap' ), strpos( $html, 'wtb-card__body' ) );
+		$this->assertStringContainsString( 'wtb-title-above', $this->wrapper['class'] );
+	}
+
+	public function test_grid_title_can_go_over_the_image(): void {
+		$html = tswc_render_taxonomy_grid( array( 'titlePosition' => 'overlay' ) );
+
+		// The markup keeps the image first; CSS lays the title over it.
+		$this->assertLessThan( strpos( $html, 'wtb-card__body' ), strpos( $html, 'wtb-card__image-wrap' ) );
+		$this->assertStringContainsString( 'wtb-title-overlay', $this->wrapper['class'] );
+	}
+
+	public function test_grid_title_position_needs_an_image_and_a_known_value(): void {
+		tswc_render_taxonomy_grid(
+			array(
+				'titlePosition' => 'overlay',
+				'showImage'     => false,
+			)
+		);
+		$this->assertStringNotContainsString( 'wtb-title-', $this->wrapper['class'] );
+
+		tswc_render_taxonomy_grid( array( 'titlePosition' => '" onmouseover="x' ) );
+		$this->assertStringNotContainsString( 'wtb-title-', $this->wrapper['class'] );
+	}
+
+	public function test_grid_plain_style_has_no_frame_or_shadow(): void {
+		tswc_render_taxonomy_grid(
+			array(
+				'cardStyle'  => 'plain',
+				'cardShadow' => true,
+			)
+		);
+
+		$this->assertStringContainsString( 'wtb-style-plain', $this->wrapper['class'] );
+		$this->assertStringNotContainsString( 'wtb-has-shadow', $this->wrapper['class'] );
+
+		tswc_render_taxonomy_grid( array( 'cardStyle' => 'fancy' ) );
+		$this->assertStringNotContainsString( 'wtb-style-', $this->wrapper['class'] );
+		$this->assertStringContainsString( 'wtb-has-shadow', $this->wrapper['class'] );
+	}
+
+	public function test_grid_text_alignment(): void {
+		tswc_render_taxonomy_grid( array( 'textAlign' => 'center' ) );
+		$this->assertStringContainsString( 'wtb-align-center', $this->wrapper['class'] );
+
+		tswc_render_taxonomy_grid( array( 'textAlign' => 'left' ) );
+		$this->assertStringNotContainsString( 'wtb-align-', $this->wrapper['class'] );
+
+		tswc_render_taxonomy_grid( array( 'textAlign' => 'justify' ) );
+		$this->assertStringNotContainsString( 'wtb-align-', $this->wrapper['class'] );
+	}
+
+	public function test_grid_hover_effect_can_be_turned_off(): void {
+		tswc_render_taxonomy_grid( array( 'hoverEffect' => 'none' ) );
+		$this->assertStringContainsString( 'wtb-hover-none', $this->wrapper['class'] );
+	}
+
+	public function test_showcase_hover_effect_can_be_turned_off(): void {
+		tswc_render_taxonomy_showcase( array( 'hoverEffect' => 'none' ) );
+		$this->assertStringContainsString( 'wtb-hover-none', $this->wrapper['class'] );
+
+		tswc_render_taxonomy_showcase( array( 'hoverEffect' => 'spin' ) );
+		$this->assertStringNotContainsString( 'wtb-hover-', $this->wrapper['class'] );
+	}
+
 	public function test_showcase_can_show_only_the_images(): void {
 		$html = tswc_render_taxonomy_showcase(
 			array(

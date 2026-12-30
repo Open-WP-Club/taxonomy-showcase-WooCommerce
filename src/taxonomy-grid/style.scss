@@ -93,6 +93,62 @@
 		outline-offset: 2px;
 	}
 
+	// Plain: no frame, shadow or background; the title sits under the image.
+	&.wtb-style-plain .wtb-card {
+		border-radius: 0;
+		overflow: visible;
+		box-shadow: none;
+
+		.wtb-card__image-wrap {
+			border-radius: var(--wtb-border-radius);
+		}
+
+		.wtb-card__body {
+			padding: 0.625rem 0 0;
+		}
+	}
+
+	&.wtb-style-plain.wtb-title-above .wtb-card__body {
+		padding: 0 0 0.625rem;
+	}
+
+	// Title over the image, on a gradient at the bottom.
+	&.wtb-title-overlay .wtb-card {
+		position: relative;
+
+		.wtb-card__body {
+			position: absolute;
+			inset: auto 0 0;
+			padding: 2.5rem 1rem 1rem;
+			color: #fff;
+			background: linear-gradient(to top, rgb(0 0 0 / 70%), transparent);
+			pointer-events: none;
+		}
+
+		.wtb-card__count,
+		.wtb-card__description {
+			color: rgb(255 255 255 / 85%);
+		}
+	}
+
+	&.wtb-align-center .wtb-card__body {
+		text-align: center;
+	}
+
+	&.wtb-align-right .wtb-card__body {
+		text-align: right;
+	}
+
+	// No hover effect: nothing moves, grows or changes.
+	&.wtb-hover-none .wtb-card,
+	&.wtb-hover-none .wtb-card img {
+		transition: none;
+	}
+
+	&.wtb-hover-none.wtb-has-shadow .wtb-card:hover {
+		box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+	}
+
 	// Image fit: the whole image, for logos.
 	&.wtb-fit-contain .wtb-card__image-wrap img {
 		object-fit: contain;

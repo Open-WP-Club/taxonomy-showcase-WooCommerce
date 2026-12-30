@@ -243,12 +243,12 @@ function tswc_letter_anchor( string $letter ): string {
  * @param bool    $show_description Show the description.
  * @param int     $columns          Column count, for the sizes attribute.
  */
-function tswc_render_grid_card( WP_Term $term, string $term_link, string $image_url, string $srcset, bool $show_count, bool $show_description, int $columns, bool $show_name = true, bool $show_image = true ): string {
+function tswc_render_grid_card( WP_Term $term, string $term_link, string $image_url, string $srcset, bool $show_count, bool $show_description, int $columns, bool $show_name = true, bool $show_image = true, string $title_position = 'below' ): string {
 	$has_body = $show_name || $show_count || ( $show_description && $term->description );
+
 	ob_start();
-	?>
-	<a class="wtb-card" href="<?php echo esc_url( $term_link ); ?>"<?php echo $show_name ? '' : ' aria-label="' . esc_attr( $term->name ) . '"'; ?>>
-		<?php if ( $show_image ) : ?>
+	if ( $show_image ) :
+		?>
 		<div class="wtb-card__image-wrap">
 			<?php if ( $image_url ) : ?>
 				<img
@@ -264,8 +264,13 @@ function tswc_render_grid_card( WP_Term $term, string $term_link, string $image_
 				<div class="wtb-card__placeholder" aria-hidden="true"></div>
 			<?php endif; ?>
 		</div>
-		<?php endif; ?>
-		<?php if ( $has_body ) : ?>
+		<?php
+	endif;
+	$image = (string) ob_get_clean();
+
+	ob_start();
+	if ( $has_body ) :
+		?>
 		<div class="wtb-card__body">
 			<?php if ( $show_name ) : ?>
 				<span class="wtb-card__name"><?php echo esc_html( $term->name ); ?></span>
@@ -277,10 +282,16 @@ function tswc_render_grid_card( WP_Term $term, string $term_link, string $image_
 				<p class="wtb-card__description"><?php echo esc_html( wp_trim_words( $term->description, 12 ) ); ?></p>
 			<?php endif; ?>
 		</div>
-		<?php endif; ?>
-	</a>
-	<?php
-	return (string) ob_get_clean();
+		<?php
+	endif;
+	$body = (string) ob_get_clean();
+
+	return sprintf(
+		'<a class="wtb-card" href="%s"%s>%s</a>',
+		esc_url( $term_link ),
+		$show_name ? '' : ' aria-label="' . esc_attr( $term->name ) . '"',
+		'above' === $title_position ? $body . $image : $image . $body
+	);
 }
 
 /**
@@ -308,6 +319,9 @@ function tswc_render_taxonomy_grid( array $attributes ): string {
 	$show_name          = (bool) ( $attributes['showName'] ?? true );
 	$show_image         = (bool) ( $attributes['showImage'] ?? true );
 	$image_fit          = tswc_sanitize_choice( $attributes['imageFit'] ?? null, array( 'cover', 'contain' ), 'cover' );
+	$title_position     = tswc_sanitize_choice( $attributes['titlePosition'] ?? null, array( 'below', 'above', 'overlay' ), 'below' );
+	$card_style         = tswc_sanitize_choice( $attributes['cardStyle'] ?? null, array( 'card', 'plain' ), 'card' );
+	$text_align         = tswc_sanitize_choice( $attributes['textAlign'] ?? null, array( 'left', 'center', 'right' ), 'left' );
 	$show_count         = (bool) ( $attributes['showCount'] ?? true );
 	$show_description   = (bool) ( $attributes['showDescription'] ?? false );
 	$border_radius      = max( 0, (int) ( $attributes['cardBorderRadius'] ?? 8 ) );
@@ -365,7 +379,8 @@ function tswc_render_taxonomy_grid( array $attributes ): string {
 				$show_description,
 				$columns,
 				$show_name,
-				$show_image
+				$show_image,
+				$title_position
 			),
 		);
 	}
@@ -378,7 +393,10 @@ function tswc_render_taxonomy_grid( array $attributes ): string {
 					'wtb-taxonomy-grid',
 					'wtb-columns-' . $columns,
 					'wtb-hover-' . $hover_effect,
-					$card_shadow ? 'wtb-has-shadow' : '',
+					$card_shadow && 'plain' !== $card_style ? 'wtb-has-shadow' : '',
+					'plain' === $card_style ? 'wtb-style-plain' : '',
+					'below' !== $title_position && $show_image ? 'wtb-title-' . $title_position : '',
+					'left' !== $text_align ? 'wtb-align-' . $text_align : '',
 					$show_alphabet ? 'wtb-has-alphabet' : '',
 					'contain' === $image_fit ? 'wtb-fit-contain' : '',
 				)
@@ -534,22 +552,23 @@ function tswc_render_taxonomy_showcase( array $attributes ): string {
 		return '';
 	}
 
-	$image_size        = sanitize_key( (string) ( $attributes['imageSize'] ?? 'large' ) );
-	$min_height        = max( 100, (int) ( $attributes['minHeight'] ?? 400 ) );
-	$border_radius     = max( 0, (int) ( $attributes['borderRadius'] ?? 12 ) );
-	$overlay_color     = tswc_sanitize_css_color( $attributes['overlayColor'] ?? null, '#000000' );
-	$overlay_opacity   = max( 0, min( 100, (int) ( $attributes['overlayOpacity'] ?? 40 ) ) );
-	$text_color        = tswc_sanitize_css_color( $attributes['textColor'] ?? null, '#ffffff' );
-	$show_name         = (bool) ( $attributes['showName'] ?? true );
-	$show_count        = (bool) ( $attributes['showCount'] ?? true );
-	$show_description  = (bool) ( $attributes['showDescription'] ?? true );
-	$show_button       = (bool) ( $attributes['showButton'] ?? true );
-	$button_text       = $show_button ? (string) ( $attributes['buttonText'] ?? 'Shop Now' ) : '';
+	$image_size       = sanitize_key( (string) ( $attributes['imageSize'] ?? 'large' ) );
+	$min_height       = max( 100, (int) ( $attributes['minHeight'] ?? 400 ) );
+	$border_radius    = max( 0, (int) ( $attributes['borderRadius'] ?? 12 ) );
+	$overlay_color    = tswc_sanitize_css_color( $attributes['overlayColor'] ?? null, '#000000' );
+	$overlay_opacity  = max( 0, min( 100, (int) ( $attributes['overlayOpacity'] ?? 40 ) ) );
+	$text_color       = tswc_sanitize_css_color( $attributes['textColor'] ?? null, '#ffffff' );
+	$show_name        = (bool) ( $attributes['showName'] ?? true );
+	$show_count       = (bool) ( $attributes['showCount'] ?? true );
+	$show_description = (bool) ( $attributes['showDescription'] ?? true );
+	$show_button      = (bool) ( $attributes['showButton'] ?? true );
+	$button_text      = $show_button ? (string) ( $attributes['buttonText'] ?? 'Shop Now' ) : '';
 	// The block.json default is English: translate it while it is unchanged.
 	if ( 'Shop Now' === $button_text ) {
 		$button_text = __( 'Shop Now', 'taxonomy-showcase-woocommerce' );
 	}
 	$button_style      = tswc_sanitize_choice( $attributes['buttonStyle'] ?? null, array( 'outline', 'filled', 'text' ), 'outline' );
+	$hover_effect      = tswc_sanitize_choice( $attributes['hoverEffect'] ?? null, array( 'zoom', 'none' ), 'zoom' );
 	$show_products     = (bool) ( $attributes['showProducts'] ?? false );
 	$products_per_term = max( 1, (int) ( $attributes['productsPerTerm'] ?? 4 ) );
 	$placeholder_id    = absint( $attributes['placeholderImageId'] ?? 0 );
@@ -576,6 +595,7 @@ function tswc_render_taxonomy_showcase( array $attributes ): string {
 					array(
 						'wtb-taxonomy-showcase',
 						'wtb-btn-' . $button_style,
+						'none' === $hover_effect ? 'wtb-hover-none' : '',
 						$show_products ? 'wtb-has-products' : '',
 					)
 				)

@@ -32,6 +32,7 @@
     "showButton":        { "type": "boolean", "default": true },
     "buttonText":        { "type": "string",  "default": "Shop Now" },
     "buttonStyle":       { "type": "string",  "default": "outline" },
+    "hoverEffect":       { "type": "string",  "default": "zoom" },
     "showProducts":      { "type": "boolean", "default": false },
     "productsPerTerm":   { "type": "integer", "default": 4 },
     "placeholderImageId":{ "type": "integer", "default": 0 },
