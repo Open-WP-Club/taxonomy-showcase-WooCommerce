@@ -190,8 +190,9 @@ class BlocksTest extends TestCase {
 	}
 
 	public function test_search_box_spans_the_whole_grid(): void {
-		$css = (string) file_get_contents( TSWC_DIR . 'build/taxonomy-grid/style-index.css' );
-		$this->assertMatchesRegularExpression( '#\.wtb-search\{[^}]*grid-column:1/-1#', $css );
+		// The source, not the build: CI tests a checkout without build/.
+		$scss = (string) file_get_contents( TSWC_DIR . 'src/taxonomy-grid/style.scss' );
+		$this->assertMatchesRegularExpression( '#^\.wtb-search \{[^}]*?grid-column: 1 / -1;#m', $scss );
 	}
 
 	public function test_the_build_is_not_older_than_src(): void {
