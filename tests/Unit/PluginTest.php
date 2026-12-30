@@ -100,8 +100,10 @@ class PluginTest extends TestCase {
 		$settings = tswc_add_settings( array(), '' );
 		$ids      = array_column( $settings, 'id' );
 		$this->assertContains( 'wtb_keep_data', $ids );
+		$this->assertContains( 'wtb_cache', $ids );
 		$this->assertSame( 'no', $settings[1]['default'] );
-		$this->assertSame( 'sectionend', $settings[2]['type'] );
+		$this->assertSame( 'yes', $settings[2]['default'] );
+		$this->assertSame( 'sectionend', $settings[3]['type'] );
 	}
 
 	public function test_rest_route_needs_edit_posts(): void {
@@ -123,6 +125,9 @@ class PluginTest extends TestCase {
 		$source = (string) file_get_contents( TSWC_DIR . 'uninstall.php' );
 		$this->assertStringContainsString( "defined( 'WP_UNINSTALL_PLUGIN' )", $source );
 		$this->assertStringContainsString( "delete_option( 'wtb_keep_data' )", $source );
+		$this->assertStringContainsString( "delete_option( 'wtb_cache' )", $source );
+		$this->assertStringContainsString( "delete_option( 'tswc_cache_version' )", $source );
+		$this->assertStringContainsString( 'tswc\\\\_html', $source );
 		$this->assertStringContainsString( "'wtb_image_id'", $source );
 	}
 }

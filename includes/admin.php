@@ -48,6 +48,14 @@ function tswc_add_settings( $settings, $section = '' ) {
 		'default'  => 'no',
 	);
 	$settings[] = array(
+		'title'    => __( 'Cache', 'taxonomy-showcase-woocommerce' ),
+		'desc'     => __( 'Cache the HTML of the blocks', 'taxonomy-showcase-woocommerce' ),
+		'desc_tip' => __( 'Faster pages. The cache is renewed by itself when products, categories, tags or their images change. Blocks in random order are never cached.', 'taxonomy-showcase-woocommerce' ),
+		'id'       => 'wtb_cache',
+		'type'     => 'checkbox',
+		'default'  => 'yes',
+	);
+	$settings[] = array(
 		'type' => 'sectionend',
 		'id'   => 'wtb_keep_data_section',
 	);

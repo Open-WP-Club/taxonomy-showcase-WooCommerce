@@ -13,6 +13,7 @@ define( 'ABSPATH', __DIR__ . '/' );
 define( 'TSWC_VERSION', 'test' );
 define( 'TSWC_FILE', dirname( __DIR__ ) . '/taxonomy-showcase-woocommerce.php' );
 define( 'TSWC_DIR', dirname( __DIR__ ) . '/' );
+define( 'DAY_IN_SECONDS', 86400 );
 define( 'TSWC_URL', 'https://shop.test/wp-content/plugins/taxonomy-showcase-woocommerce/' );
 
 /**
@@ -57,4 +58,5 @@ require_once TSWC_DIR . 'includes/class-tswc-term-image.php';
 require_once TSWC_DIR . 'includes/term-image-fields.php';
 require_once TSWC_DIR . 'includes/rest-api.php';
 require_once TSWC_DIR . 'includes/blocks.php';
+require_once TSWC_DIR . 'includes/cache.php';
 require_once TSWC_DIR . 'includes/admin.php';

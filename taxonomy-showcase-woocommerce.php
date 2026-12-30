@@ -30,6 +30,7 @@ require_once TSWC_DIR . 'includes/class-tswc-term-image.php';
 require_once TSWC_DIR . 'includes/term-image-fields.php';
 require_once TSWC_DIR . 'includes/rest-api.php';
 require_once TSWC_DIR . 'includes/blocks.php';
+require_once TSWC_DIR . 'includes/cache.php';
 require_once TSWC_DIR . 'includes/admin.php';
 
 add_action( 'init', 'tswc_load_textdomain' );
@@ -42,3 +43,20 @@ add_action( 'before_woocommerce_init', 'tswc_declare_wc_compatibility' );
 add_filter( 'woocommerce_get_settings_products', 'tswc_add_settings', 10, 2 );
 add_filter( 'plugin_action_links_' . plugin_basename( TSWC_FILE ), 'tswc_plugin_action_links' );
 add_filter( 'plugin_row_meta', 'tswc_plugin_row_meta', 10, 2 );
+
+// The cached block HTML is renewed when products, their terms or images change.
+add_action( 'save_post_product', 'tswc_flush_on_change' );
+add_action( 'woocommerce_update_product', 'tswc_flush_on_change' );
+add_action( 'woocommerce_new_product', 'tswc_flush_on_change' );
+add_action( 'edit_attachment', 'tswc_flush_on_change' );
+add_action( 'before_delete_post', 'tswc_flush_on_post_change' );
+add_action( 'wp_trash_post', 'tswc_flush_on_post_change' );
+add_action( 'untrashed_post', 'tswc_flush_on_post_change' );
+add_action( 'created_term', 'tswc_flush_on_term_change', 10, 3 );
+add_action( 'edited_term', 'tswc_flush_on_term_change', 10, 3 );
+add_action( 'delete_term', 'tswc_flush_on_term_change', 10, 3 );
+add_action( 'edited_term_taxonomy', 'tswc_flush_on_term_count', 10, 2 );
+add_action( 'added_term_meta', 'tswc_flush_on_term_meta_change', 10, 2 );
+add_action( 'updated_term_meta', 'tswc_flush_on_term_meta_change', 10, 2 );
+add_action( 'deleted_term_meta', 'tswc_flush_on_term_meta_change', 10, 2 );
+add_action( 'update_option_wtb_cache', 'tswc_delete_cached_html' );

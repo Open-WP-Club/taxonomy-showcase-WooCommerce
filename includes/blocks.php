@@ -22,6 +22,12 @@ const TSWC_ORDERBY = array( 'name', 'count', 'id', 'slug', 'menu_order', 'includ
 const TSWC_RANDOM_POOL = 100;
 
 /**
+ * Stands for the unique id of a grid in its markup, so cached markup can be
+ * used twice on a page; tswc_fill_uid() replaces it.
+ */
+const TSWC_UID_TOKEN = '{{tswc-uid}}';
+
+/**
  * Register the blocks from build/. build/ is made by `pnpm run build` and ships
  * in the release zip; a copy of the repository without it registers nothing
  * and shows a notice to administrators instead.
@@ -295,11 +301,21 @@ function tswc_render_grid_card( WP_Term $term, string $term_link, string $image_
 }
 
 /**
- * Render the Taxonomy Grid block.
+ * The Taxonomy Grid block, through the cache.
  *
  * @param array<string, mixed> $attributes Block attributes.
  */
 function tswc_render_taxonomy_grid( array $attributes ): string {
+	return tswc_cached_render( 'grid', $attributes, 'tswc_build_taxonomy_grid' );
+}
+
+/**
+ * Render the Taxonomy Grid block. The ids of the alphabet index hold
+ * TSWC_UID_TOKEN, which tswc_fill_uid() replaces.
+ *
+ * @param array<string, mixed> $attributes Block attributes.
+ */
+function tswc_build_taxonomy_grid( array $attributes ): string {
 	$query_args = tswc_term_query_args(
 		$attributes,
 		array(
@@ -452,7 +468,7 @@ function tswc_render_taxonomy_grid( array $attributes ): string {
 		}
 	);
 
-	$uid   = wp_unique_id( 'wtb-grid-' );
+	$uid   = TSWC_UID_TOKEN;
 	$link  = static fn( string $letter ): string => sprintf(
 		'<a class="wtb-alpha-nav__btn" href="#%s" data-letter="%s">%s</a>',
 		esc_attr( $uid . '-' . tswc_letter_anchor( $letter ) ),
@@ -534,11 +550,20 @@ function tswc_render_showcase_products( WP_Term $term, int $count ): string {
 }
 
 /**
- * Render the Taxonomy Showcase block.
+ * The Taxonomy Showcase block, through the cache.
  *
  * @param array<string, mixed> $attributes Block attributes.
  */
 function tswc_render_taxonomy_showcase( array $attributes ): string {
+	return tswc_cached_render( 'showcase', $attributes, 'tswc_build_taxonomy_showcase' );
+}
+
+/**
+ * Render the Taxonomy Showcase block.
+ *
+ * @param array<string, mixed> $attributes Block attributes.
+ */
+function tswc_build_taxonomy_showcase( array $attributes ): string {
 	$query_args = tswc_term_query_args(
 		$attributes,
 		array(

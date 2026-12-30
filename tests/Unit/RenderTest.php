@@ -39,6 +39,8 @@ class RenderTest extends TestCase {
 				},
 				'get_term_link'                => static fn( $term ) => 'https://shop.test/t/' . $term->slug . '/',
 				'get_term_meta'                => 0,
+				// The cache has its own tests: render afresh here.
+				'get_option'                   => 'no',
 				'get_posts'                    => array(),
 				'wp_get_attachment_image_url'  => false,
 				'wp_get_attachment_image_srcset' => false,
@@ -574,6 +576,12 @@ class RenderTest extends TestCase {
 
 		tswc_render_taxonomy_showcase( array( 'hoverEffect' => 'spin' ) );
 		$this->assertStringNotContainsString( 'wtb-hover-', $this->wrapper['class'] );
+	}
+
+	public function test_grid_ids_are_unique_when_the_cache_is_off(): void {
+		$html = tswc_render_taxonomy_grid( array( 'showAlphabetFilter' => true ) );
+
+		$this->assertStringNotContainsString( TSWC_UID_TOKEN, $html );
 	}
 
 	public function test_showcase_can_show_only_the_images(): void {

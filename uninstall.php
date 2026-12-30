@@ -17,6 +17,8 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
  * Remove the plugin's data from the current site.
  */
 function tswc_uninstall_site() {
+	global $wpdb;
+
 	if ( 'yes' === get_option( 'wtb_keep_data' ) ) {
 		return;
 	}
@@ -24,6 +26,11 @@ function tswc_uninstall_site() {
 	delete_metadata( 'term', 0, 'wtb_image_id', '', true );
 
 	delete_option( 'wtb_keep_data' );
+	delete_option( 'wtb_cache' );
+	delete_option( 'tswc_cache_version' );
+
+	// The cached block HTML.
+	$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_tswc\\_html\\_%' OR option_name LIKE '\\_transient\\_timeout\\_tswc\\_html\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- removing the plugin's own transients by prefix; the query has no input.
 }
 
 if ( is_multisite() ) {
