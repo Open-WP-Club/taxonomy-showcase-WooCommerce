@@ -1,4 +1,5 @@
-.wp-block-woo-taxonomy-blocks-taxonomy-showcase {
+// The rendered element, not the block wrapper (see the grid styles).
+.wtb-taxonomy-showcase {
 	--wtb-overlay-color: #000;
 	--wtb-overlay-opacity: 0.4;
 	--wtb-text-color: #fff;
@@ -130,6 +131,20 @@
 		color: var(--wtb-text-color);
 		text-decoration: underline;
 		text-underline-offset: 3px;
+	}
+
+	// Only the image: the link fills the panel above the product strip.
+	.wtb-showcase-item--bare {
+		.wtb-showcase-item__content {
+			flex: 1;
+			display: flex;
+			padding: 0;
+		}
+
+		.wtb-showcase-item__link {
+			flex: 1;
+			min-height: var(--wtb-min-height);
+		}
 	}
 
 	// Featured products strip

@@ -1,4 +1,6 @@
-.wp-block-woo-taxonomy-blocks-taxonomy-grid {
+// The rendered element, not the block wrapper: in the editor the wrapper
+// holds the server render, and styling it too nested one grid in another.
+.wtb-taxonomy-grid {
 	--wtb-columns: 3;
 	--wtb-aspect-ratio: 4/3;
 	--wtb-border-radius: 8px;
@@ -91,13 +93,21 @@
 		outline-offset: 2px;
 	}
 
-	// Responsive
+	// Image fit: the whole image, for logos.
+	&.wtb-fit-contain .wtb-card__image-wrap img {
+		object-fit: contain;
+		padding: 0.75rem;
+		box-sizing: border-box;
+	}
+
+	// Responsive. --wtb-columns is set inline on the block, so the media
+	// queries cap the column count instead of setting the variable.
 	@media (max-width: 782px) {
-		--wtb-columns: 2;
+		grid-template-columns: repeat(min(var(--wtb-columns), 2), 1fr);
 	}
 
 	@media (max-width: 480px) {
-		--wtb-columns: 1;
+		grid-template-columns: 1fr;
 	}
 }
 
@@ -206,7 +216,7 @@
 		margin-bottom: 2.5rem;
 
 		@media (max-width: 782px) {
-			grid-template-columns: repeat(2, 1fr);
+			grid-template-columns: repeat(min(var(--wtb-columns), 2), 1fr);
 		}
 
 		@media (max-width: 480px) {
