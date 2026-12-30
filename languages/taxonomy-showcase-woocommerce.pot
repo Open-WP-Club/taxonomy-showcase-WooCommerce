@@ -1,0 +1,519 @@
+# Copyright (C) 2026 Open WP Club
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Taxonomy Showcase for WooCommerce 1.4.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Open-WP-Club/taxonomy-showcase-WooCommerce/issues\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-30T12:00:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Domain: taxonomy-showcase-woocommerce\n"
+
+
+#: includes/admin.php:38
+msgid "Taxonomy Showcase"
+msgstr ""
+
+#: includes/admin.php:43
+msgid "Uninstall"
+msgstr ""
+
+#: includes/admin.php:44
+msgid "Keep data when the plugin is deleted"
+msgstr ""
+
+#: includes/admin.php:45
+msgid ""
+"When unticked, deleting the plugin from the Plugins screen also removes its "
+"settings and data."
+msgstr ""
+
+#: includes/admin.php:66
+msgid "Settings"
+msgstr ""
+
+#: includes/admin.php:84
+msgid "Documentation"
+msgstr ""
+
+#: includes/admin.php:85
+msgid "Report issues"
+msgstr ""
+
+#: includes/blocks.php:47
+msgid ""
+"Taxonomy Showcase for WooCommerce: the blocks are not built. Install the "
+"plugin from its release zip, or run \"pnpm install && pnpm run build\" in "
+"the plugin folder."
+msgstr ""
+
+#. translators: %d: number of products in the term
+#: includes/blocks.php:166
+#, php-format
+msgid "%d product"
+msgid_plural "%d products"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/blocks.php:355
+msgid "Search…"
+msgstr ""
+
+#: includes/blocks.php:356
+msgid "Filter terms"
+msgstr ""
+
+#: includes/blocks.php:378
+msgid "Browse by letter"
+msgstr ""
+
+#: includes/blocks.php:482
+msgid "Shop Now"
+msgstr ""
+
+#: includes/rest-api.php:87
+msgid "That is not a product taxonomy."
+msgstr ""
+
+#: includes/term-image-fields.php:41
+msgid "Choose Image"
+msgstr ""
+
+#: includes/term-image-fields.php:42
+msgid "Use this image"
+msgstr ""
+
+#: includes/term-image-fields.php:43 includes/term-image-fields.php:66
+msgid "Change Image"
+msgstr ""
+
+#: includes/term-image-fields.php:44 includes/term-image-fields.php:66
+msgid "Upload Image"
+msgstr ""
+
+#: includes/term-image-fields.php:69
+msgid "Remove"
+msgstr ""
+
+#: includes/term-image-fields.php:79 includes/term-image-fields.php:90
+msgid "Image"
+msgstr ""
+
+#: src/shared/controls.js:36
+msgid "Taxonomy"
+msgstr ""
+
+#: src/shared/controls.js:38
+msgid "Product categories"
+msgstr ""
+
+#: src/shared/controls.js:58
+msgid "Exclude term IDs"
+msgstr ""
+
+#: src/shared/controls.js:59
+msgid "Comma-separated term IDs to exclude."
+msgstr ""
+
+#: src/shared/controls.js:84
+msgid "Placeholder"
+msgstr ""
+
+#: src/shared/controls.js:105
+msgid "Change placeholder image"
+msgstr ""
+
+#: src/shared/controls.js:106
+msgid "Upload placeholder image"
+msgstr ""
+
+#: src/shared/controls.js:127
+msgid "No terms found. Select a taxonomy or adjust your settings."
+msgstr ""
+
+#: src/shared/controls.js:139
+msgid "Name"
+msgstr ""
+
+#: src/shared/controls.js:140
+msgid "Product count"
+msgstr ""
+
+#: src/shared/controls.js:141
+msgid "Custom order (WooCommerce)"
+msgstr ""
+
+#: src/shared/controls.js:142
+msgid "Picked order"
+msgstr ""
+
+#: src/shared/controls.js:143
+msgid "Random"
+msgstr ""
+
+#: src/shared/controls.js:144
+msgid "ID"
+msgstr ""
+
+#: src/shared/controls.js:145
+msgid "Slug"
+msgstr ""
+
+#: src/shared/controls.js:213
+msgid "Show only these terms"
+msgstr ""
+
+#: src/shared/controls.js:214
+msgid ""
+"Leave empty to show the terms by \"Order by\". Pick \"Picked order\" to keep "
+"the order below."
+msgstr ""
+
+#: src/shared/controls.js:219
+msgid "Search terms"
+msgstr ""
+
+#: src/shared/controls.js:239
+msgid "Move up"
+msgstr ""
+
+#: src/shared/controls.js:246
+msgid "Move down"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:39 src/taxonomy-showcase/edit.js:39
+msgid "Content"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:49 src/taxonomy-showcase/edit.js:49
+msgid "Number of terms"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:57 src/taxonomy-showcase/edit.js:57
+msgid "Order by"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:64 src/taxonomy-showcase/edit.js:64
+msgid "Order"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:67 src/taxonomy-showcase/edit.js:68
+msgid "Ascending"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:68 src/taxonomy-showcase/edit.js:67
+msgid "Descending"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:73 src/taxonomy-showcase/edit.js:73
+msgid "Hide empty terms"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:84 src/taxonomy-showcase/edit.js:100
+msgid "Layout"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:86
+msgid "Live search"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:87
+msgid "Show a search input that filters terms as you type."
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:94
+msgid "Search placeholder text"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:101
+msgid "Alphabet index"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:102
+msgid ""
+"Group terms A–Z with a sticky navigation. Works best with Order by: Name."
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:108
+msgid "Columns"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:116
+msgid "Aspect ratio"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:128
+msgid "Image fit"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:129
+msgid "Fit shows the whole image, which suits logos."
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:132
+msgid "Fill the card"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:133
+msgid "Fit the whole image"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:139 src/taxonomy-showcase/edit.js:120
+msgid "Image size"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:142
+msgid "Thumbnail"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:143 src/taxonomy-showcase/edit.js:123
+msgid "Medium"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:144 src/taxonomy-showcase/edit.js:124
+msgid "Large"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:145 src/taxonomy-showcase/edit.js:125
+msgid "Full"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:152
+msgid "Card"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:154
+msgid "Show image"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:159 src/taxonomy-showcase/edit.js:82
+msgid "Show name"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:160
+msgid "Turn off the name, count and description to show only the images."
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:165 src/taxonomy-showcase/edit.js:88
+msgid "Show product count"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:170 src/taxonomy-showcase/edit.js:93
+msgid "Show description"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:177
+msgid "Style"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:180 src/taxonomy-showcase/edit.js:112
+msgid "Border radius (px)"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:187
+msgid "Card shadow"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:193
+msgid "Hover effect"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:196
+msgid "None"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:197
+msgid "Lift"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:198
+msgid "Zoom image"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:199
+msgid "Glow"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:212 src/taxonomy-showcase/edit.js:212
+msgid "Placeholder color"
+msgstr ""
+
+#: src/taxonomy-grid/edit.js:218 src/taxonomy-showcase/edit.js:218
+msgid "Background color"
+msgstr ""
+
+#: src/taxonomy-grid/index.js:14
+msgid "Categories Grid"
+msgstr ""
+
+#: src/taxonomy-grid/index.js:15
+msgid "Product categories as a card grid."
+msgstr ""
+
+#: src/taxonomy-grid/index.js:23
+msgid "Tags Grid"
+msgstr ""
+
+#: src/taxonomy-grid/index.js:24
+msgid "Product tags as a card grid."
+msgstr ""
+
+#: src/taxonomy-grid/index.js:32
+msgid "Brands Grid"
+msgstr ""
+
+#: src/taxonomy-grid/index.js:33
+msgid "Product brands as a logo grid."
+msgstr ""
+
+#: src/taxonomy-showcase/edit.js:83
+msgid ""
+"Turn off the name, count, description and button, and set the overlay "
+"opacity to 0, to show only the images."
+msgstr ""
+
+#: src/taxonomy-showcase/edit.js:103
+msgid "Minimum height (px)"
+msgstr ""
+
+#: src/taxonomy-showcase/edit.js:133
+msgid "Overlay"
+msgstr ""
+
+#: src/taxonomy-showcase/edit.js:139
+msgid "Overlay color"
+msgstr ""
+
+#: src/taxonomy-showcase/edit.js:144
+msgid "Text color"
+msgstr ""
+
+#: src/taxonomy-showcase/edit.js:150
+msgid "Overlay opacity (%)"
+msgstr ""
+
+#: src/taxonomy-showcase/edit.js:159
+msgid "Button"
+msgstr ""
+
+#: src/taxonomy-showcase/edit.js:161
+msgid "Show button"
+msgstr ""
+
+#: src/taxonomy-showcase/edit.js:167
+msgid "Button text"
+msgstr ""
+
+#: src/taxonomy-showcase/edit.js:174
+msgid "Button style"
+msgstr ""
+
+#: src/taxonomy-showcase/edit.js:177
+msgid "Outline"
+msgstr ""
+
+#: src/taxonomy-showcase/edit.js:178
+msgid "Filled"
+msgstr ""
+
+#: src/taxonomy-showcase/edit.js:179
+msgid "Text only"
+msgstr ""
+
+#: src/taxonomy-showcase/edit.js:186
+msgid "Featured products"
+msgstr ""
+
+#: src/taxonomy-showcase/edit.js:188
+msgid "Show featured products"
+msgstr ""
+
+#: src/taxonomy-showcase/edit.js:189
+msgid "Displays a product strip below each term panel."
+msgstr ""
+
+#: src/taxonomy-showcase/edit.js:196
+msgid "Products per term"
+msgstr ""
+
+#: src/taxonomy-showcase/index.js:14
+msgid "Categories Showcase"
+msgstr ""
+
+#: src/taxonomy-showcase/index.js:15
+msgid "Hero-style panels for product categories."
+msgstr ""
+
+#: src/taxonomy-showcase/index.js:23
+msgid "Brands Showcase"
+msgstr ""
+
+#: src/taxonomy-showcase/index.js:24
+msgid "Hero-style panels for brands with featured products."
+msgstr ""
+
+#: src/taxonomy-grid/block.json
+msgctxt "block title"
+msgid "Taxonomy Grid"
+msgstr ""
+
+#: src/taxonomy-grid/block.json
+msgctxt "block description"
+msgid "Display WooCommerce taxonomy terms as a responsive grid of cards."
+msgstr ""
+
+#: src/taxonomy-grid/block.json src/taxonomy-showcase/block.json
+msgctxt "block keyword"
+msgid "taxonomy"
+msgstr ""
+
+#: src/taxonomy-grid/block.json
+msgctxt "block keyword"
+msgid "categories"
+msgstr ""
+
+#: src/taxonomy-grid/block.json
+msgctxt "block keyword"
+msgid "tags"
+msgstr ""
+
+#: src/taxonomy-grid/block.json src/taxonomy-showcase/block.json
+msgctxt "block keyword"
+msgid "woocommerce"
+msgstr ""
+
+#: src/taxonomy-grid/block.json
+msgctxt "block keyword"
+msgid "grid"
+msgstr ""
+
+#: src/taxonomy-showcase/block.json
+msgctxt "block title"
+msgid "Taxonomy Showcase"
+msgstr ""
+
+#: src/taxonomy-showcase/block.json
+msgctxt "block description"
+msgid ""
+"Hero-style showcase for WooCommerce taxonomy terms — ideal for brands and "
+"collections."
+msgstr ""
+
+#: src/taxonomy-showcase/block.json
+msgctxt "block keyword"
+msgid "brands"
+msgstr ""
+
+#: src/taxonomy-showcase/block.json
+msgctxt "block keyword"
+msgid "showcase"
+msgstr ""
+
+#: src/taxonomy-showcase/block.json
+msgctxt "block keyword"
+msgid "hero"
+msgstr ""

@@ -1,10 +1,15 @@
 name: Tests
 
 on:
-  push:
-    branches: [ "**" ]
   pull_request:
-    branches: [ main ]
+    branches: [main]
+  push:
+    branches: [main]
+  # The release package workflow runs these checks before it builds.
+  workflow_call:
+
+permissions:
+  contents: read
 
 jobs:
   quality:
@@ -12,41 +17,84 @@ jobs:
     # secrets and dependency checks: the same ones the git hooks run.
     uses: Open-WP-Club/.github/.github/workflows/quality.yml@main
 
-  php:
-    name: PHP Unit Tests
+  phpunit:
     runs-on: ubuntu-latest
+    name: PHPUnit (PHP 8.6)
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v7
 
-      - uses: shivammathur/setup-php@v2
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
         with:
-          php-version: "8.2"
+          php-version: '8.6'
+          extensions: mbstring
           coverage: none
 
-      - name: Install Composer dependencies
-        run: composer install --no-interaction --prefer-dist --optimize-autoloader
+      # composer.lock is not committed, so key the cache on composer.json.
+      - name: Cache Composer dependencies
+        uses: actions/cache@v6
+        with:
+          path: vendor
+          key: composer-8.6-${{ hashFiles('composer.json') }}
 
-      - name: Run PHPUnit
-        run: vendor/bin/phpunit --no-coverage
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist
 
-  js:
-    name: JS Unit Tests
+      - name: Run tests
+        run: vendor/bin/phpunit
+
+  lint-minimum-php:
     runs-on: ubuntu-latest
-    env:
-      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    # The plugin header says "Requires PHP: 8.2": make sure every file the
+    # plugin ships still parses there.
+    name: Lint (PHP 8.2)
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
         with:
-          node-version: "22"
+          php-version: '8.2'
+          coverage: none
+          tools: none
+
+      - name: Lint plugin files
+        run: |
+          find taxonomy-showcase-woocommerce.php uninstall.php includes src -name '*.php' -print0 \
+            | xargs -0 -n1 php -l
+
+  javascript:
+    runs-on: ubuntu-latest
+    name: JavaScript (Node 24)
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
 
       - uses: pnpm/action-setup@v4
 
-      - name: Install dependencies
-        run: pnpm install
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: pnpm
 
-      - name: Run Jest
-        run: pnpm run test:js
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check the scripts parse
+        run: |
+          node --check src/taxonomy-grid/view.js
+          node --check assets/js/term-image-admin.js
+          node --check src/shared/utils.mjs
+
+      # The blocks are built from src/ in the release zip: make sure they build.
+      - name: Build the blocks
+        run: pnpm run build
+
+      - name: Run tests
+        run: pnpm test

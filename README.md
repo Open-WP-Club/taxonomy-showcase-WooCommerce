@@ -1,88 +1,117 @@
-# WooCommerce Taxonomy Blocks
+# Taxonomy Showcase for WooCommerce
 
-Two Gutenberg blocks for displaying WooCommerce taxonomy terms — categories, tags, brands, attributes — as a responsive grid or a hero-style showcase.
+Two blocks for the block editor that show WooCommerce taxonomy terms (categories, tags, brands, attributes) as a responsive card grid or as hero-style showcase panels.
 
 ## Blocks
 
 ### Taxonomy Grid
-Displays taxonomy terms as a card grid with image, name, and product count. Configurable columns, aspect ratio, hover effects, and card styling.
+Terms as a card grid with image, name and product count. Columns, aspect ratio, image fit, hover effect, card shadow and radius are configurable, with an optional live search box and an A–Z index.
 
 ### Taxonomy Showcase
-Hero-style panels — large featured image with overlay text and a call-to-action button. Optionally shows a product strip below each term. Suited for brands and collections.
+Hero-style panels: a large image with the name, count, description and a call-to-action button over it. It can show a strip of the term's products under each panel. Suits brands and collections.
+
+Both blocks come with variations for categories, tags and brands.
+
+## Order
+
+**Order by** offers:
+
+| Option | What it does |
+| --- | --- |
+| Name, Product count, ID, Slug | The usual sorting, ascending or descending. |
+| Custom order (WooCommerce) | The order you set by dragging terms on the **Products → Categories** (or attribute terms) screen. |
+| Picked order | The terms picked in **Show only these terms**, in the order shown there. Use the arrows to move them. |
+| Random | A different selection and order on each page load. |
+
+**Show only these terms** limits a block to the terms you pick, whatever the order. **Exclude term IDs** leaves terms out.
+
+## Show and hide
+
+Each part of a card or panel has its own toggle:
+
+- **Grid**: image, name, product count, description. Turn off the name and the count to show only the images (a logo wall). **Image fit → Fit the whole image** keeps logos uncropped.
+- **Showcase**: name, product count, description, button. Turn them all off and set the overlay opacity to 0 to show only the images; the whole panel is then the link.
+
+A card or panel without a visible name keeps the term name as its accessible label.
 
 ## Requirements
 
 - WordPress 6.8+
-- WooCommerce (any recent version)
+- WooCommerce
 - PHP 8.2+
 
 ## Installation
 
-1. Download the ZIP from the [latest release](../../releases/latest)
-2. In WordPress admin: **Plugins → Add New → Upload Plugin**
-3. Activate the plugin
+1. Download the ZIP from the [latest release](../../releases/latest).
+2. In WordPress admin: **Plugins → Add New → Upload Plugin**.
+3. Activate the plugin.
 
-## Term Images
+Install from the release ZIP: it contains the built blocks. A copy of the repository needs `pnpm install && pnpm run build` first; until then the plugin shows a notice and the blocks are missing from the editor.
 
-`product_cat` uses WooCommerce's built-in thumbnail field.
+## Term images
 
-For all other taxonomies (tags, attributes, custom), the plugin adds an **Image** field to the term edit screen. If no image is set, it automatically falls back to the featured image of the first product in that term.
+`product_cat` uses WooCommerce's own thumbnail field. For all other product taxonomies (tags, brands, attributes, custom ones) the plugin adds an **Image** field to the term screens.
 
 Fallback chain:
+
 ```
-WooCommerce thumbnail_id → custom wtb_image_id meta → first product's featured image → placeholder
+WooCommerce thumbnail_id → the plugin's wtb_image_id → first product's featured image → block placeholder image → placeholder color
 ```
+
+## Settings
+
+**WooCommerce → Settings → Products → Taxonomy Showcase**: *Keep data when the plugin is deleted*. When unticked, deleting the plugin removes the term images it stored (the media files stay in the library) and the setting.
 
 ## Customization
 
 ### Filters
 
 ```php
-// Modify query args for Taxonomy Grid
+// get_terms() arguments of the Taxonomy Grid.
 add_filter( 'woo_taxonomy_blocks_grid_query_args', function ( $args, $attributes ) {
-    return $args;
+	return $args;
 }, 10, 2 );
 
-// Modify query args for Taxonomy Showcase
+// get_terms() arguments of the Taxonomy Showcase.
 add_filter( 'woo_taxonomy_blocks_showcase_query_args', function ( $args, $attributes ) {
-    return $args;
+	return $args;
 }, 10, 2 );
 
-// Modify individual term data before rendering (Grid)
+// Each term before it is rendered (Grid).
 add_filter( 'woo_taxonomy_blocks_grid_term', function ( $term, $attributes ) {
-    return $term;
+	return $term;
 }, 10, 2 );
 
-// Modify individual term data before rendering (Showcase)
+// Each term before it is rendered (Showcase).
 add_filter( 'woo_taxonomy_blocks_showcase_term', function ( $term, $attributes ) {
-    return $term;
+	return $term;
 }, 10, 2 );
 ```
 
-### CSS Custom Properties
+### CSS custom properties
 
-Both blocks expose CSS custom properties on the wrapper element, making it easy to override styles from a theme:
+The blocks set these on the rendered element; override them from a theme:
 
 ```css
-/* Taxonomy Grid */
-.wp-block-woo-taxonomy-blocks-taxonomy-grid {
-    --wtb-columns: 3;
-    --wtb-aspect-ratio: 4/3;
-    --wtb-border-radius: 8px;
-    --wtb-gap: 1.5rem;
-    --wtb-placeholder-color: #f0f0f0;
+.wtb-taxonomy-grid {
+	--wtb-columns: 3;
+	--wtb-aspect-ratio: 4/3;
+	--wtb-border-radius: 8px;
+	--wtb-gap: 1.5rem;
+	--wtb-placeholder-color: #f0f0f0;
 }
 
-/* Taxonomy Showcase */
-.wp-block-woo-taxonomy-blocks-taxonomy-showcase {
-    --wtb-overlay-color: #000;
-    --wtb-overlay-opacity: 0.4;
-    --wtb-text-color: #fff;
-    --wtb-border-radius: 12px;
-    --wtb-gap: 2rem;
-    --wtb-min-height: 400px;
+.wtb-taxonomy-showcase {
+	--wtb-overlay-color: #000;
+	--wtb-overlay-opacity: 0.4;
+	--wtb-text-color: #fff;
+	--wtb-border-radius: 12px;
+	--wtb-gap: 2rem;
+	--wtb-min-height: 400px;
 }
 ```
+
+Values set in the block settings are written inline, so a theme override of those needs `!important`; `--wtb-gap` is not set inline.
 
 <!-- OPENWPCLUB_SPONSORS_START -->
 ## Open-source supporters
@@ -103,16 +132,17 @@ Clearly labelled promotional campaigns, separate from our supporters.
 ## Development
 
 ```bash
+composer install   # PHP tools and the git hooks
 pnpm install
-pnpm start    # watch mode
-pnpm build    # production build
+pnpm start         # watch mode
+pnpm build         # production build into build/
+composer test      # PHPUnit
+pnpm test          # JavaScript tests
+composer check     # every check: PHPCS, PHPStan, tests, audit
 ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the project layout and translations.
 
 ### Releasing
 
-Push a version tag — GitHub Actions builds the plugin and attaches a ready-to-install ZIP to the release automatically:
-
-```bash
-git tag 1.2.0
-git push origin 1.2.0
-```
+Bump `Version` in the plugin header, `TSWC_VERSION` and `version` in `package.json`, then publish a GitHub release with the version as its tag. The release workflow runs the tests, builds the blocks and attaches the plugin ZIP.

@@ -34,6 +34,50 @@ Describe the problem you want to solve and why the feature would be useful.
 - Wrap user-facing strings in gettext calls with the plugin's text domain
 - Support PHP 8.2+ and the current WordPress version with the 2–3 major versions before it; no code for older versions
 
+## Project layout
+
+```
+taxonomy-showcase-woocommerce.php  header, constants, requires and every hook
+includes/blocks.php                block registration and the render functions
+includes/rest-api.php              REST routes for the editors (taxonomies, terms)
+includes/term-image-fields.php     the Image field on term screens
+includes/class-tswc-term-image.php the image fallback chain
+includes/admin.php                 translations, setting, Plugins screen links
+src/<block>/                       block.json, editor (edit.js), styles, render.php
+src/shared/                        editor controls and helpers both blocks use
+assets/                            admin script and styles of the Image field
+languages/                         the .pot and translations
+tests/Unit/                        PHPUnit tests (Brain Monkey)
+tests/js/                          node --test tests (jsdom)
+```
+
+`build/` is made by `pnpm run build` and is not committed; the release zip contains it.
+
+## Tests
+
+```bash
+composer test   # PHPUnit
+pnpm test       # node --test tests/js
+```
+
+One test fails when `build/` is older than `src/`: run `pnpm run build`.
+
+## Translations
+
+The text domain is `taxonomy-showcase-woocommerce`. Regenerate the template after changing strings:
+
+```bash
+wp i18n make-pot . languages/taxonomy-showcase-woocommerce.pot --exclude=build,node_modules,vendor,tests
+```
+
+Translate it into `languages/taxonomy-showcase-woocommerce-<locale>.po`, then build the `.mo`, `.l10n.php` and the JSON files the editor scripts use:
+
+```bash
+wp i18n make-mo languages
+wp i18n make-php languages
+wp i18n make-json languages --no-purge
+```
+
 ## Quality checks
 
 `composer install` also installs git hooks from
@@ -43,9 +87,7 @@ secrets, `ABSPATH` guards), the pre-push hook runs every check, PHPStan and the
 tests included. Run them yourself with `composer check`, and let PHPCS fix the
 formatting with `vendor/bin/owc-check --fix`. CI runs the same checks.
 
-Findings that predate the checks are listed in `phpcs.baseline.xml` and
-`phpstan-baseline.neon`; new code must be clean. When you fix one, run
-`vendor/bin/owc-check --baseline` to shrink the baseline.
+The code passes every check with no baseline: keep it that way.
 
 ## Questions?
 
